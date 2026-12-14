@@ -81,6 +81,7 @@ No cookies are read or written.
 
 ## Known limitations
 
+- When there is no consent decision, the tag sends no consent value. Hardal's collector may then apply consent the visitor previously granted, as recorded in their identity cookie.
 - GTM checks UUIDs in the editor. The tag does not recheck variable values at runtime. Use a tracking domain without a query or fragment and a plain collect path. Query parameters can override headers.
 - The anonymous filter checks common field names. It cannot detect unusual aliases or personal data inside ordinary values, URLs or titles. Keep those fields and dedup IDs free of personal data.
 - Supply one email and phone number each. Identify mode accepts `sha256_email_address` and `sha256_phone_number` in `user_data`. Contact arrays and malformed hashes are unsupported.
