@@ -582,7 +582,8 @@ function buildTraits() {
   let addr = ud.address;
   if (getType(addr) === 'array') addr = addr[0];
   if (getType(addr) !== 'object') addr = {};
-  const map = [['email', ud.email_address || ud.email], ['phone', ud.phone_number],
+  const map = [['email', ud.email_address || ud.email || ud.sha256_email_address],
+    ['phone', ud.phone_number || ud.sha256_phone_number],
     ['firstName', addr.first_name], ['lastName', addr.last_name], ['city', addr.city],
     ['state', addr.region], ['zip', addr.postal_code], ['country', addr.country]];
   map.forEach(function (pair) {
@@ -1039,6 +1040,16 @@ scenarios:
       city: 'Ankara'
     });
     assertThat(requests[1].body.payload.data).isEqualTo({email: sha256Sync('b@example.com', {outputEncoding: 'hex'})});
+- name: S-9c Identify keeps pre-hashed sha256_email_address and sha256_phone_number
+  code: |-
+    const email = sha256Sync('alex@example.com', {outputEncoding: 'hex'});
+    const phone = sha256Sync('+905550000000', {outputEncoding: 'hex'});
+    ev = {event_name: 'identify', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_7',
+      user_data: {sha256_email_address: email, sha256_phone_number: phone}};
+    runCode(withData({identifyMode: true}));
+    runCode(withData({identifyMode: true, hashIdentifiers: true}));
+    assertThat(requests[0].body.payload.data).isEqualTo({email: email, phone: phone});
+    assertThat(requests[1].body.payload.data).isEqualTo({email: email, phone: phone});
 - name: S-10 Debug off writes no console logs
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, 'x-ga-mp1-pr1': 'x', items: [{item_name: 'no id'}]};
