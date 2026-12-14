@@ -16,14 +16,14 @@ Official server-side Google Tag Manager tag for [Hardal](https://usehardal.com).
 | Field | Default | Notes |
 | --- | --- | --- |
 | Tracking domain | — | `https://`; request goes to `<domain>/collect/` |
-| Tenant ID / Source ID | — | from Hardal Setup; Source ID is a UUID |
+| Tenant ID / Source ID | — | from Hardal Setup; both are UUIDs |
 | Event name | Inherit | Override, or map incoming names (e.g. `form_submit` → `generate_lead`) |
-| Map standard ecommerce data | On | items, value, currency, transaction_id, tax, shipping, coupon, search_term, method, shipping_tier, payment_type, promotion fields, lead_id, lead_source … into `payload.data`; items normalised to the Hardal Item object |
+| Map standard ecommerce data | On | items, value, currency, tax, shipping, coupon, search_term, method, shipping_tier, payment_type, promotion fields, lead_source … into `payload.data`; items normalised to the Hardal Item object |
 | Custom / Exclude parameters | empty | add, override or remove keys |
-| Send all event data | Off | only mapped and listed keys by default; identity, network and `x-*` keys are never copied |
+| Send all event data | Off | only applies with granted consent. Review extra fields for personal data before enabling |
 | Identify mode | Off | sends `type: identify` only when consent is granted |
 | SHA-256 hash email and phone | Off | identify mode only; see Identify mode below |
-| Consent handling | **Send always** | denied events are sent anonymously, as `tracker.js` does |
+| Consent handling | **Send always** | events are anonymous unless consent is granted |
 | Forward client IP | On | only applied when consent is granted |
 | Optimistic | Off | call success without waiting for the response |
 | Timeout | 3000 ms | shorter than the 15000 ms `sendHttpRequest` default |
@@ -33,18 +33,29 @@ Official server-side Google Tag Manager tag for [Hardal](https://usehardal.com).
 
 ## Consent
 
-Consent comes from `consent_state.analytics_storage` first, then from the GA4 `x-ga-gcs` value, else **denied**. `x-ga-gcs` is `G1` + ad_storage (0-based index 2) + analytics_storage (0-based index 3); only `1` at index 3 means granted.
+Consent comes from `consent_state.analytics_storage` first, then from the GA4 `x-ga-gcs` value, else **unknown**. The tag translates GA4 boolean `true` and `false` to `granted` and `denied`. An explicit `unknown` takes precedence over the GA4 flag. `x-ga-gcs` is `G1` + ad_storage (0-based index 2) + analytics_storage (0-based index 3); `1` at index 3 means granted, `0` means denied and an unset flag means unknown.
 
 - **Granted:** `x-hrd-consent: granted`, `payload.userId` from `user_id`, and `X-Forwarded-For` from `ip_override` (or the request IP) when *Forward client IP* is on.
-- **Denied (Send always):** `x-hrd-consent: denied`; no user ID and no IP are sent. Hardal measures the event anonymously.
-- **Only when granted:** denied events are not sent at all.
+- **Denied** sends `x-hrd-consent: denied`. **Unknown** omits the header so no decision is recorded.
+- **Send always** sends both denied and unknown events without user ID, client IP or session ID. It ignores *Send all event data* and drops custom parameters and item extras with identity-related names or object or array values.
+- **Only when granted:** denied and unknown events are skipped. Identify mode always requires a grant.
+
+Delayed or replayed events are recorded with the server time at which the tag runs.
 
 ## Headers and identity
 
-- `User-Agent` is always forwarded (from `user_agent`, else the incoming request). Hardal skips requests without a real browser User-Agent as bots (`202 { skipped: true, reason: "bot-request" }`), which this tag reports as a failure.
-- `x-hrd-session-id`: a deterministic UUID from `client_id` + `ga_session_id`, sent with both consent states; Hardal uses it as the session seed.
+- `User-Agent` is always forwarded (from `user_agent`, else the incoming request). Hardal skips requests without a real browser User-Agent as bots (`202 {"success":true,"data":{"skipped":true,"reason":"bot-request"}}`), which this tag reports as a failure.
+- `x-hrd-session-id`: a deterministic UUID from `client_id` + `ga_session_id`, sent only when consent is granted. Hardal uses it as the session seed.
 - Hardal computes the visitor ID itself (from the source, IP and User-Agent, only with consent). The tag does not send `client_id` as a visitor ID.
-- Dedup fields: `transaction_id` and `lead_id` are always forwarded; `event_id` is passed through in `payload.data` untouched when present.
+- The tag forwards `transaction_id`, `lead_id` and `event_id` in `payload.data` even with ecommerce mapping off. Custom overrides and exclusions still apply.
+
+## Standard events
+
+These rules apply after event name mapping, even with ecommerce mapping off. Missing or invalid required fields cause the tag to report failure without sending a request.
+
+- `scroll_depth` takes `percent` or GA4 `percent_scrolled` and sends the number 25, 50, 75, 90 or 100.
+- `outbound_click` requires absolute URLs for `page_location` and `linkUrl` (or GA4 `link_url`). The tag derives `linkDomain` from the destination hostname. Map only clicks you have classified as outbound.
+- `generate_lead` requires a `lead_id`. Supply it in event data or as a custom parameter.
 
 ## Identify mode
 
@@ -54,7 +65,7 @@ Turn on **SHA-256 hash email and phone** if raw email and phone must not leave y
 
 ## Responses
 
-2xx without `skipped` → success. Non-2xx, `skipped: true`, network errors and timeouts → failure (no retries). With *Optimistic* on, the tag reports success immediately.
+2xx without `data.skipped: true` → success (for example, `202 {"success":true,"data":{"accepted":1}}`). Non-2xx, `data.skipped: true`, network errors and timeouts → failure (no retries). With *Optimistic* on, the tag reports success immediately.
 
 ## Permissions
 
@@ -68,6 +79,12 @@ Turn on **SHA-256 hash email and phone** if raw email and phone must not leave y
 
 No cookies are read or written.
 
+## Known limitations
+
+- GTM checks UUIDs in the editor. The tag does not recheck variable values at runtime. Use a tracking domain without a query or fragment and a plain collect path. Query parameters can override headers.
+- The anonymous filter checks common field names. It cannot detect unusual aliases or personal data inside ordinary values, URLs or titles. Keep those fields and dedup IDs free of personal data.
+- Supply one email and phone number each. Identify mode accepts `sha256_email_address` and `sha256_phone_number` in `user_data`. Contact arrays and malformed hashes are unsupported.
+
 ## Development
 
 - `template.tpl` is the template; `metadata.yaml` is the Gallery metadata. Its `sha` is a placeholder (`REPLACE_WITH_RELEASE_COMMIT_SHA`) until the first release commit on `main` exists.
@@ -79,7 +96,7 @@ npm install --no-save --no-package-lock --prefix .github/scripts js-yaml@4.1.0
 node .github/scripts/validate.mjs
 ```
 
-- Changes reach `main` only through a reviewed pull request from a branch named after its Linear issue (`feature/dev-1234` or `bug/dev-1234`).
+- Changes reach `main` only through a reviewed pull request.
 
 ## License
 

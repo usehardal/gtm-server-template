@@ -62,6 +62,11 @@ ___TEMPLATE_PARAMETERS___
     "valueValidators": [
       {
         "type": "NON_EMPTY"
+      },
+      {
+        "type": "REGEX",
+        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "errorMessage": "Enter the Tenant ID UUID from Hardal Setup."
       }
     ],
     "alwaysInSummary": true
@@ -75,6 +80,11 @@ ___TEMPLATE_PARAMETERS___
     "valueValidators": [
       {
         "type": "NON_EMPTY"
+      },
+      {
+        "type": "REGEX",
+        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "errorMessage": "Enter the Source ID UUID from Hardal Setup."
       }
     ],
     "alwaysInSummary": true
@@ -182,7 +192,7 @@ ___TEMPLATE_PARAMETERS___
     "checkboxText": "Send all event data",
     "simpleValueType": true,
     "defaultValue": false,
-    "help": "Off by default: only mapped and listed parameters are sent. Identity, network and x-* keys are never copied."
+    "help": "Only applies with granted consent. Review event data for personal information before enabling."
   },
   {
     "type": "CHECKBOX",
@@ -301,8 +311,8 @@ ___TEMPLATE_PARAMETERS___
     "radioItems": [
       {
         "value": "always",
-        "displayValue": "Send always (anonymous when analytics_storage is denied)",
-        "help": "Default. Matches tracker.js: denied events are still measured without user ID, IP or identity."
+        "displayValue": "Send always (anonymous unless analytics_storage is granted)",
+        "help": "Denied and unknown consent omit user ID, client IP and session ID."
       },
       {
         "value": "required",
@@ -365,9 +375,7 @@ ___TEMPLATE_PARAMETERS___
 
 ___SANDBOXED_JS_FOR_SERVER___
 
-// Hardal Analytics: server-side GTM (sGTM) tag. Design: DEV-3478 / DEV-5152.
-// Contract checked against usehardal/virgo-api src/modules/collect (routes.ts, parser.ts, schema.ts,
-// identity.ts, consent.ts) and middleware/bot.ts on 12 Dec 2026.
+// Hardal Analytics: server-side GTM (sGTM) tag.
 const getAllEventData = require('getAllEventData');
 const getRequestHeader = require('getRequestHeader');
 const getRemoteAddress = require('getRemoteAddress');
@@ -384,10 +392,11 @@ const makeNumber = require('makeNumber');
 const makeInteger = require('makeInteger');
 const makeString = require('makeString');
 
-const EVENT_KEYS = ['transaction_id', 'value', 'currency', 'tax', 'shipping', 'coupon',
+const DEDUP_KEYS = ['transaction_id', 'lead_id', 'event_id'];
+const EVENT_KEYS = ['value', 'currency', 'tax', 'shipping', 'coupon',
   'item_list_id', 'item_list_name', 'search_term', 'shipping_tier', 'payment_type',
-  'promotion_id', 'promotion_name', 'creative_name', 'creative_slot', 'lead_id', 'lead_source',
-  'method', 'content_type', 'item_id', 'list_name', 'list_id', 'plan', 'trial_days', 'event_id'];
+  'promotion_id', 'promotion_name', 'creative_name', 'creative_slot', 'lead_source',
+  'method', 'content_type', 'item_id', 'list_name', 'list_id', 'plan', 'trial_days'];
 const ITEM_STRING = ['item_id', 'item_name', 'item_brand', 'item_category', 'item_category2',
   'item_category3', 'item_variant', 'item_sku', 'item_url', 'item_list_id', 'item_list_name',
   'coupon'];
@@ -403,13 +412,9 @@ const HEX = '0123456789abcdef';
 
 const ev = getAllEventData() || {};
 
-function debug(message, value) {
-  if (data.debug !== true) return;
-  if (value === undefined) {
-    logToConsole('[Hardal sGTM] ' + message);
-  } else {
-    logToConsole('[Hardal sGTM] ' + message, value);
-  }
+// Keep contact details out of Preview by logging messages only.
+function debug(message) {
+  if (data.debug === true) logToConsole('[Hardal sGTM] ' + message);
 }
 
 function isSet(v) {
@@ -448,11 +453,12 @@ function parseCurrency(v) {
   return str;
 }
 
-// Consent: consent_state.analytics_storage first, then x-ga-gcs, else denied.
+// Consent: consent_state.analytics_storage first, then x-ga-gcs, else unknown.
 // x-ga-gcs = 'G1' + ad_storage (0-based index 2) + analytics_storage (0-based index 3).
 function toConsent(v) {
-  if (v === true || v === 'granted' || v === 'true' || v === 1) return 'granted';
-  if (v === false || v === 'denied' || v === 'false' || v === 0) return 'denied';
+  if (v === 'unknown') return 'unknown';
+  if (v === true || v === 'granted') return 'granted';
+  if (v === false || v === 'denied') return 'denied';
   return undefined;
 }
 
@@ -464,17 +470,29 @@ function readConsent() {
   }
   const gcs = ev['x-ga-gcs'];
   if (getType(gcs) === 'string' && gcs.length >= 4 && gcs.slice(0, 2) === 'G1') {
-    return gcs.slice(3, 4) === '1' ? 'granted' : 'denied';
+    if (gcs.slice(3, 4) === '1') return 'granted';
+    if (gcs.slice(3, 4) === '0') return 'denied';
   }
-  return 'denied';
+  return 'unknown';
 }
 
-function normaliseItem(raw, ctx) {
+function anonymousExtra(key, value) {
+  if (getType(value) === 'object' || getType(value) === 'array') return false;
+  const k = key.toLowerCase().split('_').join('').split('-').join('');
+  if (['customerid', 'fullname', 'postalcode', 'name', 'postcode'].indexOf(k) !== -1) return false;
+  const identity = ['email', 'phone', 'user', 'clientid', 'session', 'visitor', 'forwardedfor', 'address', 'firstname', 'lastname'];
+  for (let i = 0; i < identity.length; i++) {
+    if (k.indexOf(identity[i]) !== -1) return false;
+  }
+  return k.indexOf('ip') !== 0 && k.slice(-2) !== 'ip';
+}
+
+function normaliseItem(raw, ctx, granted) {
   if (getType(raw) !== 'object') return undefined;
   const out = {};
   Object.keys(raw).forEach(function (k) {
     if (ITEM_STRING.indexOf(k) === -1 && ITEM_NUMBER.indexOf(k) === -1 && k !== 'quantity' &&
-        isSet(raw[k])) {
+        isSet(raw[k]) && (granted || anonymousExtra(k, raw[k]))) {
       out[k] = raw[k];
     }
   });
@@ -490,14 +508,14 @@ function normaliseItem(raw, ctx) {
   const q = isSet(raw.quantity) ? makeInteger(raw.quantity) : undefined;
   if (q === undefined || q !== q) {
     out.quantity = 1;
-    debug('item quantity missing, defaulted to 1', out.item_id);
+    debug('item quantity missing, defaulted to 1');
   } else {
     out.quantity = q;
   }
   if (!isSet(out.item_list_id) && isSet(ctx.item_list_id)) out.item_list_id = makeString(ctx.item_list_id);
   if (!isSet(out.item_list_name) && isSet(ctx.item_list_name)) out.item_list_name = makeString(ctx.item_list_name);
   ITEM_REQUIRED.forEach(function (k) {
-    if (out[k] === undefined) debug('item is missing required field ' + k + ' (event still sent)', out.item_id);
+    if (out[k] === undefined) debug('item is missing required field ' + k + ' (event still sent)');
   });
   return out;
 }
@@ -510,13 +528,18 @@ function hasMp1Keys() {
   return found;
 }
 
-function buildData() {
+function buildData(name, granted) {
   const d = {};
-  if (data.sendAllEventData === true) {
+  if (granted && data.sendAllEventData === true) {
     Object.keys(ev).forEach(function (k) {
       if (k.indexOf('x-') !== 0 && INTERNAL_KEYS.indexOf(k) === -1 && isSet(ev[k])) d[k] = ev[k];
     });
   }
+  DEDUP_KEYS.forEach(function (k) {
+    if (isSet(ev[k])) d[k] = ev[k];
+  });
+  if (name === 'scroll_depth') d.percent = ev.percent || ev.percent_scrolled;
+  if (name === 'outbound_click') d.linkUrl = ev.linkUrl || ev.link_url;
   if (data.mapEcommerce !== false) {
     EVENT_KEYS.forEach(function (k) {
       if (isSet(ev[k])) d[k] = ev[k];
@@ -525,7 +548,7 @@ function buildData() {
     if (getType(ev.items) === 'array') {
       const items = [];
       ev.items.forEach(function (raw) {
-        const it = normaliseItem(raw, ev);
+        const it = normaliseItem(raw, ev, granted);
         if (it) items.push(it);
       });
       d.items = items;
@@ -534,12 +557,12 @@ function buildData() {
     }
   }
   (data.customParameters || []).forEach(function (row) {
-    if (isSet(row.key)) d[row.key] = row.value;
+    if (isSet(row.key) && (granted || anonymousExtra(row.key, row.value))) d[row.key] = row.value;
   });
   if (d.value !== undefined) {
     const v = parseValue(d.value);
     if (v === undefined) {
-      debug('invalid value dropped', d.value);
+      debug('invalid value dropped');
       Object.delete(d, 'value');
     } else {
       d.value = v;
@@ -548,7 +571,7 @@ function buildData() {
   if (d.currency !== undefined) {
     const c = parseCurrency(d.currency);
     if (c === undefined) {
-      debug('invalid currency dropped', d.currency);
+      debug('invalid currency dropped');
       Object.delete(d, 'currency');
     } else {
       d.currency = c;
@@ -567,6 +590,15 @@ function buildData() {
   (data.excludeParameters || []).forEach(function (row) {
     if (isSet(row.key)) Object.delete(d, row.key);
   });
+  if (name === 'scroll_depth') {
+    d.percent = toNumber(d.percent);
+    if ([25, 50, 75, 90, 100].indexOf(d.percent) === -1) return undefined;
+  }
+  if (name === 'outbound_click') {
+    d.linkDomain = hostOf(d.linkUrl);
+    if (!d.linkDomain || !hostOf(ev.page_location)) return undefined;
+  }
+  if (name === 'generate_lead' && !isSet(d.lead_id)) return undefined;
   return d;
 }
 
@@ -592,7 +624,7 @@ function buildTraits() {
   (data.userTraits || []).forEach(function (row) {
     if (isSet(row.trait) && isSet(row.value)) t[row.trait] = makeString(row.value);
   });
-  // Off by default: virgo-api normalises and hashes email/phone per destination. Opt-in pre-hashing here.
+  // Off by default: Hardal normalises and hashes email/phone per destination. Opt-in pre-hashing here.
   if (data.hashIdentifiers === true) {
     ['email', 'phone'].forEach(function (k) {
       if (isSet(t[k])) t[k] = hashIfNeeded(t[k]);
@@ -602,7 +634,7 @@ function buildTraits() {
 }
 
 // Deterministic UUID (version nibble 5, variant 8) from client_id + ga_session_id.
-// virgo-api uses x-hrd-session-id as the session seed when no identity cookie exists.
+// Hardal uses x-hrd-session-id as the session seed when no identity cookie exists.
 function sessionUuid() {
   if (!isSet(ev.client_id) || !isSet(ev.ga_session_id)) return undefined;
   const h = sha256Sync(makeString(ev.client_id) + '.' + makeString(ev.ga_session_id), {outputEncoding: 'hex'});
@@ -665,7 +697,11 @@ function run() {
       debug('no event name');
       return data.gtmOnFailure();
     }
-    payloadData = buildData();
+    payloadData = buildData(name, granted);
+    if (!payloadData) {
+      debug('missing or invalid standard event fields');
+      return data.gtmOnFailure();
+    }
     if (granted && isSet(ev.user_id)) userId = ev.user_id;
   }
 
@@ -688,19 +724,17 @@ function run() {
     payload: payload
   };
 
-  // virgo-api answers 202 { skipped: true, reason: 'bot-request' } when User-Agent is missing or a bot.
-  const headers = {
-    'Content-Type': 'application/json',
-    'x-hrd-consent': consent
-  };
+  // Hardal skips requests with a missing or bot User-Agent.
+  const headers = {'Content-Type': 'application/json'};
+  if (consent !== 'unknown') headers['x-hrd-consent'] = consent;
   const ua = ev.user_agent || getRequestHeader('user-agent');
   if (isSet(ua)) headers['User-Agent'] = makeString(ua);
-  // virgo-api derives visitorId from sourceId + X-Forwarded-For + User-Agent, only when granted.
+  // Hardal derives visitorId from sourceId + X-Forwarded-For + User-Agent, only when granted.
   if (granted && data.forwardIp !== false) {
     const ip = ev.ip_override || getRemoteAddress();
     if (isSet(ip)) headers['X-Forwarded-For'] = makeString(ip);
   }
-  const sid = sessionUuid();
+  const sid = granted ? sessionUuid() : undefined;
   if (sid) headers['x-hrd-session-id'] = sid;
 
   const path = isSet(data.collectPath) ? makeString(data.collectPath) : '/collect/';
@@ -710,15 +744,15 @@ function run() {
 
   if (data.debug === true) {
     const cv = getContainerVersion();
-    debug('request (container ' + (cv ? cv.containerId : '') + ')', {url: url, body: body, consent: consent});
+    debug('request (container ' + (cv ? cv.containerId : '') + ')');
   }
 
   sendHttpRequest(url, {method: 'POST', headers: headers, timeout: timeout > 0 ? timeout : 3000},
     JSON.stringify(body)).then(function (res) {
       const parsed = res && isSet(res.body) ? JSON.parse(res.body) : undefined;
-      const skipped = !!(parsed && parsed.skipped === true);
+      const skipped = !!(parsed && parsed.data && parsed.data.skipped === true);
       const ok = res && res.statusCode >= 200 && res.statusCode < 300 && !skipped;
-      debug('response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped: ' + parsed.reason : ''), res ? res.body : undefined);
+      debug('response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped: ' + parsed.data.reason : ''));
       if (!optimistic) {
         if (ok) {
           data.gtmOnSuccess();
@@ -726,8 +760,8 @@ function run() {
           data.gtmOnFailure();
         }
       }
-    }, function (err) {
-      debug('request failed (network error or timeout)', err);
+    }, function () {
+      debug('request failed (network error or timeout)');
       if (!optimistic) data.gtmOnFailure();
     });
   if (optimistic) data.gtmOnSuccess();
@@ -895,7 +929,7 @@ ___TESTS___
 scenarios:
 - name: S-1 x-ga-gcs is read at 0-based index 3 (analytics_storage) only
   code: |-
-    const cases = [['G111', 'granted'], ['G101', 'granted'], ['G110', 'denied'], ['G100', 'denied'], ['G1--', 'denied'], [undefined, 'denied']];
+    const cases = [['G111', 'granted'], ['G101', 'granted'], ['G110', 'denied'], ['G100', 'denied'], ['G1--', undefined], [undefined, undefined]];
     for (let i = 0; i < cases.length; i++) {
       ev = {event_name: 'page_view', user_agent: UA, page_location: 'https://shop.example.com/p'};
       if (cases[i][0] !== undefined) ev['x-ga-gcs'] = cases[i][0];
@@ -911,6 +945,19 @@ scenarios:
     runCode(base);
     assertThat(requests[0].opts.headers['x-hrd-consent']).isEqualTo('granted');
     assertThat(requests[1].opts.headers['x-hrd-consent']).isEqualTo('denied');
+- name: S-2b Explicit unknown takes precedence over a grant in GCS
+  code: |-
+    ev = {event_name: 'login', consent_state: {analytics_storage: 'unknown'}, 'x-ga-gcs': 'G111', user_id: 'private'};
+    runCode(base);
+    assertThat(requests[0].opts.headers['x-hrd-consent']).isUndefined();
+    assertThat(requests[0].body.payload.userId).isUndefined();
+- name: S-2c Truthy strings and numbers do not grant consent
+  code: |-
+    ev = {event_name: 'login', consent_state: {analytics_storage: 'true'}};
+    runCode(withData({consentHandling: 'required'}));
+    ev = {event_name: 'login', consent_state: {analytics_storage: 1}};
+    runCode(withData({consentHandling: 'required'}));
+    assertThat(requests.length).isEqualTo(0);
 - name: S-3 Consent handling = required and consent denied sends nothing
   code: |-
     ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G100', transaction_id: 'T1'};
@@ -929,7 +976,8 @@ scenarios:
     assertThat(r.opts.headers['x-hrd-consent']).isEqualTo('denied');
     assertThat(r.opts.headers['User-Agent']).isEqualTo(UA);
     assertThat(r.opts.headers['X-Forwarded-For']).isUndefined();
-    assertThat(r.opts.headers['x-hrd-session-id']).isEqualTo(SESSION_UUID);
+    assertThat(r.opts.headers['x-hrd-session-id']).isUndefined();
+    assertThat(r.body.payload.timestamp).isEqualTo(1765500000000);
     assertThat(r.body.payload.userId).isUndefined();
     assertThat(r.body.payload.visitorId).isUndefined();
     assertThat(r.body.tenantId).isEqualTo('tenant-1');
@@ -937,14 +985,51 @@ scenarios:
     assertThat(r.body.payload.data).isEqualTo({transaction_id: 'T1'});
 - name: S-4b Granted forwards userId and X-Forwarded-For (ip_override first)
   code: |-
-    ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_1', ip_override: '198.51.100.7', transaction_id: 'T1'};
+    ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
     runCode(base);
     ev = {event_name: 'purchase', 'x-ga-gcs': 'G111', transaction_id: 'T2'};
     runCode(base);
+    assertThat(requests[0].opts.headers['x-hrd-session-id']).isEqualTo(SESSION_UUID);
     assertThat(requests[0].body.payload.userId).isEqualTo('USR_1');
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('198.51.100.7');
     assertThat(requests[1].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
     assertThat(requests[1].opts.headers['User-Agent']).isEqualTo('UA-from-request');
+- name: S-4c Denied filters send-all, custom parameters and item extras
+  code: |-
+    ev = {event_name: 'purchase', consent_state: {analytics_storage: 'denied'},
+      email: 'private', sha256_phone_number: 'hash', ip_address: 'private', extra: 'unused',
+      items: [{item_id: 'A', color: 'blue', phone_number: 'private', userId: 'private',
+        sha256_email_address: 'hash', client_ip: 'private', details: {email: 'private'}}]};
+    runCode(withData({sendAllEventData: true, customParameters: [
+      {key: 'email_address', value: 'private'}, {key: 'user_data', value: 'private'},
+      {key: 'ipOverride', value: 'private'}, {key: 'X-Forwarded-For', value: 'private'}, {key: 'contacts', value: ['private']},
+      {key: 'channel', value: 'web'}]}));
+    assertThat(requests[0].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1, color: 'blue'}], channel: 'web'});
+- name: S-4d Unknown stays anonymous and is skipped in required and identify modes
+  code: |-
+    ev = {event_name: 'login', user_id: 'private', client_id: '123', ga_session_id: '456', email: 'private'};
+    runCode(withData({sendAllEventData: true}));
+    runCode(withData({consentHandling: 'required'}));
+    runCode(withData({identifyMode: true}));
+    assertThat(requests.length).isEqualTo(1);
+    assertThat(requests[0].opts.headers['x-hrd-consent']).isUndefined();
+    assertThat(requests[0].opts.headers['X-Forwarded-For']).isUndefined();
+    assertThat(requests[0].opts.headers['x-hrd-session-id']).isUndefined();
+    assertThat(requests[0].body.payload.userId).isUndefined();
+    assertThat(requests[0].body.payload.data).isEqualTo({});
+- name: S-4e Denied and unknown filter personal fields from custom parameters and item extras
+  code: |-
+    const item = {item_id: 'A', color: 'blue'};
+    const params = [{key: 'campaign_name', value: 'sale'}];
+    ['customer_id', 'full_name', 'postal_code', 'name', 'first_name', 'last_name', 'zip', 'postcode', 'Postal-Code'].forEach(function (key) {
+      item[key] = 'private';
+      params.push({key: key, value: 'private'});
+    });
+    ['denied', 'unknown'].forEach(function (state, i) {
+      ev = {event_name: 'purchase', consent_state: {analytics_storage: state}, items: [item]};
+      runCode(withData({customParameters: params}));
+      assertThat(requests[i].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1, color: 'blue'}], campaign_name: 'sale'});
+    });
 - name: S-5 GA4 items are used even when x-ga-mp1-* keys exist, without duplicates
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, currency: 'try', value: 10,
@@ -968,6 +1053,40 @@ scenarios:
     runCode(base);
     assertThat(requests[0].body.payload.data).isEqualTo({event_id: 'EVT-1', transaction_id: 'T-9', lead_id: 'L-1'});
     assertThat(requests[1].body.payload.data).isEqualTo({transaction_id: 'T-10'});
+- name: S-7b Dedup IDs survive disabled ecommerce mapping
+  code: |-
+    ev = {event_name: 'generate_lead', lead_id: 'L', transaction_id: 'T', event_id: 'E', value: 50};
+    runCode(withData({mapEcommerce: false}));
+    assertThat(requests[0].body.payload.data).isEqualTo({lead_id: 'L', transaction_id: 'T', event_id: 'E'});
+- name: S-7c Mapped scroll and native scroll use numeric thresholds
+  code: |-
+    ev = {event_name: 'scroll', percent_scrolled: '90'};
+    runCode(withData({eventNameMap: [{from: 'scroll', to: 'scroll_depth'}], mapEcommerce: false}));
+    ev = {event_name: 'scroll_depth', percent: '25'};
+    runCode(base);
+    assertThat(requests[0].body.payload.data.percent).isEqualTo(90);
+    assertThat(requests[1].body.payload.data.percent).isEqualTo(25);
+- name: S-7d Outbound links use the destination hostname
+  code: |-
+    ev = {event_name: 'click', page_location: 'https://shop.example.com/', link_url: 'https://docs.example.com/path'};
+    runCode(withData({eventNameMode: 'override', eventNameOverride: 'outbound_click', mapEcommerce: false}));
+    assertThat(requests[0].body.payload.url).isEqualTo(ev.page_location);
+    assertThat(requests[0].body.payload.data).isEqualTo({linkUrl: ev.link_url, linkDomain: 'docs.example.com'});
+    ev = {event_name: 'outbound_click', page_location: ev.page_location, linkUrl: ev.link_url, linkDomain: 'wrong'};
+    runCode(withData({customParameters: [{key: 'linkDomain', value: 'wrong'}]}));
+    assertThat(requests[1].body.payload.data.linkDomain).isEqualTo('docs.example.com');
+- name: S-7e Invalid standard events fail before sending
+  code: |-
+    ev = {event_name: 'scroll_depth', percent: 40};
+    runCode(base);
+    ev = {event_name: 'outbound_click', link_url: 'https://example.com/'};
+    runCode(base);
+    ev = {event_name: 'outbound_click', page_location: 'https://example.com/', link_url: '/local'};
+    runCode(base);
+    ev = {event_name: 'generate_lead'};
+    runCode(base);
+    assertThat(requests.length).isEqualTo(0);
+    assertApi('gtmOnFailure').wasCalled();
 - name: S-8a 202 accepted calls gtmOnSuccess
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
@@ -976,18 +1095,19 @@ scenarios:
     assertApi('gtmOnFailure').wasNotCalled();
 - name: S-8b 500 calls gtmOnFailure
   code: |-
-    response = {statusCode: 500, body: '{"error":"x"}'};
+    response = {statusCode: 500, body: '{"success":false,"error":{"message":"x"}}'};
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(base);
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
 - name: S-8c 202 with skipped true (bot-request) calls gtmOnFailure
   code: |-
-    response = {statusCode: 202, body: '{"skipped":true,"reason":"bot-request"}'};
+    response = {statusCode: 202, body: '{"success":true,"data":{"skipped":true,"reason":"bot-request"}}'};
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(base);
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
+    assertThat(logged('skipped: bot-request')).isTrue();
 - name: S-8d Timeout or network error calls gtmOnFailure
   code: |-
     responseMode = 'reject';
@@ -997,16 +1117,30 @@ scenarios:
     assertApi('gtmOnSuccess').wasNotCalled();
 - name: S-8e Optimistic on calls gtmOnSuccess at once, even if the request fails
   code: |-
-    response = {statusCode: 500, body: ''};
+    response = {statusCode: 500, body: '{"success":false,"error":{"message":"x"}}'};
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(withData({optimistic: true}));
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-8f Missing body uses HTTP status
+  code: |-
+    ev = {event_name: 'page_view', user_agent: UA};
+    response = {statusCode: 204};
+    runCode(base);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-8g Non-JSON body uses HTTP status
+  code: |-
+    ev = {event_name: 'page_view', user_agent: UA};
+    response = {statusCode: 200, body: 'OK'};
+    runCode(base);
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
 - name: S-9 Inherit, override and name map set eventName and type; identify sends raw traits by default
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(base);
-    ev = {event_name: 'form_submit', user_agent: UA};
+    ev = {event_name: 'form_submit', user_agent: UA, lead_id: 'L1'};
     runCode(withData({eventNameMap: [{from: 'form_submit', to: 'generate_lead'}]}));
     ev = {event_name: 'anything', user_agent: UA};
     runCode(withData({eventNameMode: 'override', eventNameOverride: 'sign_up'}));
@@ -1017,6 +1151,9 @@ scenarios:
     assertThat([requests[1].body.type, requests[1].body.eventName]).isEqualTo(['event', 'generate_lead']);
     assertThat([requests[2].body.type, requests[2].body.eventName]).isEqualTo(['event', 'sign_up']);
     assertThat([requests[3].body.type, requests[3].body.eventName]).isEqualTo(['identify', 'identify']);
+    assertThat(logged('request (container GTM-TEST)')).isTrue();
+    assertThat(logged('Alex@Example.com')).isFalse();
+    assertThat(logged('+90 555 000 00 00')).isFalse();
     assertThat(requests[3].body.payload.userId).isEqualTo('USR_7');
     assertThat(requests[3].body.payload.data).isEqualTo({
       email: ' Alex@Example.com ',
@@ -1088,7 +1225,7 @@ setup: |-
   let ev = {};
   let requests = [];
   let logs = [];
-  let response = {statusCode: 202, body: '{"accepted":1,"events":[{"eventId":"e-1"}],"consentStatus":"denied"}'};
+  let response = {statusCode: 202, body: '{"success":true,"data":{"accepted":1,"events":[{"eventId":"e-1"}],"consentStatus":"denied"}}'};
   let responseMode = 'resolve';
   const logged = function (text) {
     for (let i = 0; i < logs.length; i++) {
@@ -1101,7 +1238,7 @@ setup: |-
   mock('getRemoteAddress', function () { return '203.0.113.9'; });
   mock('getTimestampMillis', function () { return 1765500000000; });
   mock('getContainerVersion', function () { return {containerId: 'GTM-TEST', debugMode: true}; });
-  mock('logToConsole', function (a) { logs.push(a); });
+  mock('logToConsole', function (a, b) { logs.push(JSON.stringify([a, b])); });
   mock('sendHttpRequest', function (url, opts, body) {
     requests.push({url: url, opts: opts, body: JSON.parse(body)});
     return {
@@ -1115,6 +1252,6 @@ setup: |-
 
 ___NOTES___
 
-Hardal sGTM tag v1 (DEV-5152). Built from the DEV-3478 design and verified against usehardal/virgo-api /collect.
+Hardal sGTM tag v1.
 
 
