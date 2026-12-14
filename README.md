@@ -1,8 +1,20 @@
+<p align="center">
+  <a href="https://usehardal.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://imge.usehardal.com/cdn/logo/new/svg/hnav0hronsb1fttdnmph.svg?raw=1">
+      <source media="(prefers-color-scheme: light)" srcset="https://imge.usehardal.com/cdn/logo/new/svg/ptlior6hfvknmblekenh.svg?raw=1">
+      <img src="https://imge.usehardal.com/cdn/logo/new/svg/ptlior6hfvknmblekenh.svg?raw=1" alt="Hardal" width="180">
+    </picture>
+  </a>
+</p>
+
 # Hardal Analytics — server-side GTM (sGTM) tag
 
 Official server-side Google Tag Manager tag for [Hardal](https://usehardal.com). It takes the events your sGTM client claims and sends them to your first-party Hardal endpoint: `POST https://<tracking domain>/collect/` (JSON, no token: `tenantId` in the body and `payload.sourceId` per event).
 
 > **Status: pre-release.** This template is not in the Community Template Gallery yet. Until it is, import `template.tpl` by hand: in GTM, **Templates → Tag Templates → New → ⋮ → Import**.
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 ## Setup order
 
@@ -102,3 +114,9 @@ node .github/scripts/validate.mjs
 ## License
 
 Apache 2.0 — see [LICENSE](LICENSE).
+
+## Links
+
+- [Hardal documentation](https://docs.usehardal.com)
+- [Hardal website](https://usehardal.com)
+- [Report an issue](https://github.com/usehardal/gtm-server-template/issues)
