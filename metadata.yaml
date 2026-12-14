@@ -1,0 +1,7 @@
+# Community Template Gallery metadata.
+# Replace the sha with the release commit of the public repo before submitting.
+homepage: "https://usehardal.com"
+documentation: "https://docs.usehardal.com/setup/api"
+versions:
+  - sha: REPLACE_WITH_RELEASE_COMMIT_SHA
+    changeNotes: "Initial release: forwards GA4 / Data Client events to Hardal /collect with ecommerce mapping, consent handling and identify mode."
