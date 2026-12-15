@@ -18,12 +18,12 @@ Use one server tag to send GA4 events to [Hardal](https://usehardal.com). The ta
 
 1. Point your web GA4 tag at your server container and keep the built-in GA4 client enabled.
 2. Create one **Hardal Analytics (server)** tag. Enter your **Tracking domain** (for example, `https://t.example.com`), **Tenant ID** and **Source ID** from Hardal Setup. Both IDs must be UUIDs.
-3. Add the trigger **Custom → Client Name equals GA4 (fires on all events)**.
+3. Add the trigger **Custom → Client Name equals GA4**. This fires the tag on every event claimed by the GA4 client.
 4. Set **Consent status** and test in Server Preview before publishing.
 
 **Don't send the same event through both web and server GTM. Hardal counts it twice.**
 
-If upgrading, consolidate separate event and identify tags. Saved event name overrides, user overrides and exclusions no longer apply. Use an HTTPS domain without a path, query or fragment. Review your event names, parameters and consent settings before publishing.
+If upgrading, consolidate separate event and identify tags. Saved event name overrides, user overrides and exclusions no longer apply. Use an HTTPS URL with an optional path and no credentials, query or fragment. The tag removes trailing slashes and appends `/collect/`. Review your event names, parameters and consent settings before publishing.
 
 ## Consent
 
@@ -34,11 +34,11 @@ For **From variable**, set **Consent variable** to the visitor’s choice. The t
 Under **Advanced → Consent handling**, **Send always** is the default. **Only when granted** skips denied and unknown events successfully.
 
 - **Granted** sends `x-hrd-consent: granted`, the event’s `user_id` as `payload.userId` and the client IP as `X-Forwarded-For` (`ip_override` first, then the request IP). When both `client_id` and `ga_session_id` exist, they seed a deterministic `x-hrd-session-id`.
-- **Denied** sends `x-hrd-consent: denied`. **Unknown** omits the consent header. Both omit user ID, client IP and session ID. The tag drops all unknown item fields and filters common identity keys and nested values from custom parameters and lead records.
+- **Denied** sends `x-hrd-consent: denied`. **Unknown** omits the consent header. Both omit `payload.userId`, `X-Forwarded-For` and `x-hrd-session-id` and skip the extra identify request.
 
 If the collector receives an identity cookie, it may apply a previous grant when the consent header is absent.
 
-The filter cannot detect personal information in ordinary values or unusual field names. Keep URLs, titles and event identifiers free of personal data.
+The tag forwards mapped event fields, custom parameters, items, leads and page details regardless of consent, including any identifiers you supply. Only send data you intend to share.
 
 ## Events and parameters
 
@@ -46,14 +46,14 @@ The tag keeps the incoming name unless **Advanced → Event name map** renames i
 
 Ecommerce mapping is automatic. The tag copies standard fields such as value, currency, tax, shipping, coupon, `transaction_id`, `lead_id` and `event_id` into `payload.data`. Use **Custom parameters** to add or override values by key.
 
-- Send GA4-shaped `items` or `leads`. The tag reads `ecommerce.leads` only when top-level `leads` is absent. Two nonempty arrays on one event cause failure before sending. Missing item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
+- Send GA4-shaped `items` or `leads`. The tag uses `ecommerce.items` or `ecommerce.leads` when the corresponding top-level array is absent. When it uses either nested array, sibling ecommerce fields fill in missing event fields. Top-level values take precedence, including `0`. Two nonempty arrays on one event cause failure before sending. Unknown item fields are kept. Missing item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
 - `generate_lead` works with or without `lead_id`.
 - `scroll_depth` requires `percent` or `percent_scrolled` of 25, 50, 75, 90 or 100.
 - `outbound_click` requires absolute URLs for `page_location` and `linkUrl` (or `link_url`). The tag derives `linkDomain` from the destination. Map only outbound clicks.
 
 ## Identify logged-in users
 
-This option is off by default. When enabled, `login` and `sign_up` send an extra `identify` request alongside the event if consent is granted and the event has a `user_id`. Traits come from GA4 `user_data`, including email, phone and the first address.
+This option is off by default. When enabled, `login` and `sign_up` send an extra `identify` request alongside the event if consent is granted and the event has a nonblank `user_id`. Traits come from GA4 `user_data`, including email, phone and the first address.
 
 Email and phone travel raw over HTTPS by default. **Advanced → Hash email and phone (SHA-256)** trims, lowercases and hashes these identify traits. Existing 64-character hex hashes are preserved. You can also supply `sha256_email_address` and `sha256_phone_number`. Supply one value per field. Pre-hashing may reduce ad platform match rates.
 

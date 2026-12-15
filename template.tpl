@@ -38,7 +38,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "trackingDomain",
     "displayName": "Tracking domain",
     "simpleValueType": true,
-    "help": "Your Hardal tracking domain, such as https://t.example.com.",
+    "help": "Your HTTPS tracking URL, with an optional path.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
@@ -46,9 +46,9 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "REGEX",
         "args": [
-          "^(https://[^\\s/?#@]+/?|\\{\\{.+\\}\\})$"
+          "^(https://[^\\s/?#@\\\\]+(/[^\\s?#\\\\]*)?|\\{\\{.+\\}\\})$"
         ],
-        "errorMessage": "Enter an HTTPS domain without a path or query."
+        "errorMessage": "Enter an HTTPS URL without credentials, a query or a fragment."
       }
     ],
     "alwaysInSummary": true
@@ -167,7 +167,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "Same as web's Override, for all events."
+        "help": "Rename incoming events to Hardal event names."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -189,7 +189,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "Same as web's Event parameters."
+        "help": "Extra parameters added to every event."
       },
       {
         "type": "RADIO",
@@ -201,7 +201,7 @@ ___TEMPLATE_PARAMETERS___
           {
             "value": "always",
             "displayValue": "Send always",
-            "help": "Events stay anonymous unless consent is granted."
+            "help": "Event parameters are sent even without consent."
           },
           {
             "value": "required",
@@ -215,7 +215,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Hash email and phone (SHA-256)",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "Applies to identify requests only.",
+        "help": "Only for identifying logged-in users.",
         "enablingConditions": [
           {
             "paramName": "identifyLoggedInUsers",
@@ -340,28 +340,15 @@ function readConsent() {
   return 'unknown';
 }
 
-function anonymousExtra(key, value) {
-  if (getType(value) === 'object' || getType(value) === 'array') return false;
-  const k = key.toLowerCase().split('_').join('').split('-').join('');
-  if (['customerid', 'fullname', 'postalcode', 'name', 'postcode'].indexOf(k) !== -1) return false;
-  const identity = ['email', 'phone', 'user', 'clientid', 'session', 'visitor', 'forwardedfor', 'address', 'firstname', 'lastname'];
-  for (let i = 0; i < identity.length; i++) {
-    if (k.indexOf(identity[i]) !== -1) return false;
-  }
-  return k.indexOf('ip') !== 0 && k.slice(-2) !== 'ip';
-}
-
-function normaliseItem(raw, ctx, granted) {
+function normaliseItem(raw, ctx) {
   if (getType(raw) !== 'object') return undefined;
   const out = {};
-  if (granted) {
-    Object.keys(raw).forEach(function (k) {
-      if (ITEM_STRING.indexOf(k) === -1 && ITEM_NUMBER.indexOf(k) === -1 && k !== 'quantity' &&
-          isSet(raw[k])) {
-        out[k] = raw[k];
-      }
-    });
-  }
+  Object.keys(raw).forEach(function (k) {
+    if (ITEM_STRING.indexOf(k) === -1 && ITEM_NUMBER.indexOf(k) === -1 && k !== 'quantity' &&
+        isSet(raw[k])) {
+      out[k] = raw[k];
+    }
+  });
   ITEM_STRING.forEach(function (k) {
     if (isSet(raw[k])) out[k] = makeString(raw[k]);
   });
@@ -386,75 +373,55 @@ function normaliseItem(raw, ctx, granted) {
   return out;
 }
 
-function hasMp1Keys() {
-  let found = false;
-  Object.keys(ev).forEach(function (k) {
-    if (k.indexOf('x-ga-mp1-') === 0) found = true;
-  });
-  return found;
-}
-
-function buildData(name, granted) {
+function buildData(name) {
   const d = {};
   if (name === 'scroll_depth') d.percent = ev.percent || ev.percent_scrolled;
   if (name === 'outbound_click') d.linkUrl = ev.linkUrl || ev.link_url;
+  const ecommerce = getType(ev.ecommerce) === 'object' ? ev.ecommerce : {};
+  const useEcommerceFields = (ev.items === undefined && getType(ecommerce.items) === 'array') ||
+    (ev.leads === undefined && getType(ecommerce.leads) === 'array');
   EVENT_KEYS.forEach(function (k) {
-    if (isSet(ev[k])) d[k] = ev[k];
+    const value = useEcommerceFields && ev[k] === undefined ? ecommerce[k] : ev[k];
+    if (isSet(value)) d[k] = value;
   });
   // GA4-shaped items only. x-ga-mp1-* (Data Client UA copy) is never parsed.
-  if (getType(ev.items) === 'array') {
+  d.items = ev.items === undefined ? ecommerce.items : ev.items;
+  const leads = ev.leads === undefined ? ecommerce.leads : ev.leads;
+  if (getType(leads) === 'array') d.leads = leads;
+  (data.customParameters || []).forEach(function (row) {
+    if (isSet(row.key)) d[row.key] = row.value;
+  });
+  function normaliseField(key, parse) {
+    if (d[key] === undefined) return;
+    const value = parse(d[key]);
+    if (value === undefined) {
+      if (key === 'value' || key === 'currency') debug('invalid ' + key + ' dropped');
+      Object.delete(d, key);
+    } else {
+      d[key] = value;
+    }
+  }
+  normaliseField('value', parseValue);
+  normaliseField('currency', parseCurrency);
+  normaliseField('tax', toNumber);
+  normaliseField('shipping', toNumber);
+  normaliseField('trial_days', function (value) {
+    const days = makeInteger(value);
+    return days === days ? days : undefined;
+  });
+  if (getType(d.items) === 'array') {
     const items = [];
-    ev.items.forEach(function (raw) {
-      const it = normaliseItem(raw, ev, granted);
+    d.items.forEach(function (raw) {
+      const it = normaliseItem(raw, d);
       if (it) items.push(it);
     });
     d.items = items;
-  } else if (hasMp1Keys()) {
-    debug('only x-ga-mp1-* ecommerce keys found; items omitted (send GA4-shaped items)');
-  }
-  const leads = ev.leads === undefined && getType(ev.ecommerce) === 'object' ? ev.ecommerce.leads : ev.leads;
-  if (getType(leads) === 'array') {
-    d.leads = [];
-    leads.forEach(function (lead) {
-      if (getType(lead) !== 'object') return;
-      const out = {};
-      Object.keys(lead).forEach(function (key) {
-        if (granted || anonymousExtra(key, lead[key])) out[key] = lead[key];
-      });
-      d.leads.push(out);
-    });
-  }
-  (data.customParameters || []).forEach(function (row) {
-    if (isSet(row.key) && (granted || anonymousExtra(row.key, row.value))) d[row.key] = row.value;
-  });
-  if (d.value !== undefined) {
-    const v = parseValue(d.value);
-    if (v === undefined) {
-      debug('invalid value dropped');
-      Object.delete(d, 'value');
-    } else {
-      d.value = v;
+  } else {
+    Object.delete(d, 'items');
+    if (Object.keys(ev).some(function (k) { return k.indexOf('x-ga-mp1-') === 0; })) {
+      debug('only x-ga-mp1-* ecommerce keys found; items omitted (send GA4-shaped items)');
     }
   }
-  if (d.currency !== undefined) {
-    const c = parseCurrency(d.currency);
-    if (c === undefined) {
-      debug('invalid currency dropped');
-      Object.delete(d, 'currency');
-    } else {
-      d.currency = c;
-    }
-  }
-  ['tax', 'shipping'].forEach(function (k) {
-    if (d[k] !== undefined) {
-      const n = toNumber(d[k]);
-      if (n === undefined) {
-        Object.delete(d, k);
-      } else {
-        d[k] = n;
-      }
-    }
-  });
   if (getType(d.items) === 'array' && d.items.length &&
       getType(d.leads) === 'array' && d.leads.length) {
     debug('items and leads cannot be sent together');
@@ -541,18 +508,16 @@ function run() {
     debug('no event name');
     return data.gtmOnFailure();
   }
-  if (incoming === 'refund' || name === 'refund') {
+  const wireName = makeString(name);
+  if (incoming === 'refund' || wireName === 'refund') {
     debug('skipped: refund');
     return data.gtmOnSuccess();
   }
-  const payloadData = buildData(name, granted);
+  const payloadData = buildData(wireName);
   if (!payloadData) {
     debug('missing or invalid standard event fields');
     return data.gtmOnFailure();
   }
-  const identify = data.identifyLoggedInUsers === true && granted &&
-    isSet(ev.user_id) && (name === 'login' || name === 'sign_up');
-
   const payload = {
     sourceId: makeString(data.sourceId),
     timestamp: getTimestampMillis(),
@@ -561,9 +526,12 @@ function run() {
   if (isSet(ev.page_location)) payload.url = makeString(ev.page_location);
   if (isSet(ev.page_referrer)) payload.referrer = makeString(ev.page_referrer);
   if (isSet(ev.page_title)) payload.title = makeString(ev.page_title);
-  const host = hostOf(ev.page_location);
+  const host = hostOf(payload.url);
   if (host) payload.hostname = host;
-  if (granted && isSet(ev.user_id)) payload.userId = makeString(ev.user_id);
+  const userId = granted && isSet(ev.user_id) ? makeString(ev.user_id) : '';
+  if (userId.trim()) payload.userId = userId;
+  const identify = data.identifyLoggedInUsers === true && isSet(payload.userId) &&
+    (name === 'login' || name === 'sign_up');
 
   // Hardal skips requests with a missing or bot User-Agent.
   const headers = {'Content-Type': 'application/json'};
@@ -580,13 +548,18 @@ function run() {
 
   const domain = stripSlash(data.trackingDomain);
   const destination = parseUrl(domain);
-  if (!destination || !destination.host || domain.toLowerCase() !== 'https://' + destination.host) {
+  const authority = domain.slice('https://'.length).split('/')[0];
+  if (!destination || !destination.host || domain.indexOf('https://') !== 0 || !authority ||
+      authority.indexOf('@') !== -1 || domain.indexOf('?') !== -1 || domain.indexOf('#') !== -1 ||
+      domain.indexOf('\\') !== -1 || domain.indexOf(' ') !== -1 || domain.indexOf('\t') !== -1 ||
+      domain.indexOf('\n') !== -1 || domain.indexOf('\r') !== -1) {
     debug('invalid tracking domain');
     return data.gtmOnFailure();
   }
   const url = domain + '/collect/';
-  const timeout = isSet(data.timeout) ? makeInteger(data.timeout) : 3000;
-  const options = {method: 'POST', headers: headers, timeout: timeout > 0 ? timeout : 3000};
+  const defaultTimeoutMs = 3000;
+  const timeout = makeInteger(data.timeout);
+  const options = {method: 'POST', headers: headers, timeout: timeout > 0 ? timeout : defaultTimeoutMs};
   let pending = identify ? 2 : 1;
   let failed = false;
 
@@ -614,7 +587,9 @@ function run() {
     sendHttpRequest(url, options, JSON.stringify(body)).then(function (res) {
       const parsed = res && isSet(res.body) ? JSON.parse(res.body) : undefined;
       const skipped = !!(parsed && parsed.data && parsed.data.skipped === true);
-      debug(type + ' response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped: ' + parsed.data.reason : ''));
+      const reason = skipped && ['bot-request', 'gtm-renderer-context'].indexOf(parsed.data.reason) !== -1 ?
+        ': ' + parsed.data.reason : '';
+      debug(type + ' response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped' + reason : ''));
       finish(res && res.statusCode >= 200 && res.statusCode < 300 && !skipped);
     }, function () {
       debug(type + ' request failed (network error or timeout)');
@@ -622,7 +597,7 @@ function run() {
     });
   }
 
-  send(name === 'page_view' ? 'page_view' : 'event', makeString(name), payload);
+  send(wireName === 'page_view' ? 'page_view' : 'event', wireName, payload);
   if (identify) {
     const profile = {};
     Object.keys(payload).forEach(function (key) { profile[key] = payload[key]; });
@@ -854,7 +829,7 @@ scenarios:
     assertThat(requests.length).isEqualTo(0);
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
-- name: S-4 Denied with Send always is sent anonymously (no userId, no X-Forwarded-For)
+- name: S-4 Denied with Send always sends the event (no userId, no X-Forwarded-For)
   code: |-
     ev = {event_name: 'purchase', user_agent: UA, user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
     runCode(withData({consentStatus: 'denied'}));
@@ -883,18 +858,29 @@ scenarios:
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('198.51.100.7');
     assertThat(requests[1].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
     assertThat(requests[1].opts.headers['User-Agent']).isEqualTo('UA-from-request');
-- name: S-4c Denied ignores legacy send-all and filters custom parameters and item extras
+- name: S-4c Denied and unknown preserve merchant data without adding identifiers
   code: |-
-    ev = {event_name: 'purchase',
-      email: 'private', sha256_phone_number: 'hash', ip_address: 'private', extra: 'unused',
-      items: [{item_id: 'A', color: 'blue', phone_number: 'private', userId: 'private',
-        sha256_email_address: 'hash', client_ip: 'private', details: {email: 'private'}}]};
-    runCode(withData({consentStatus: 'denied', sendAllEventData: true, customParameters: [
-      {key: 'email_address', value: 'private'}, {key: 'user_data', value: 'private'},
-      {key: 'ipOverride', value: 'private'}, {key: 'X-Forwarded-For', value: 'private'}, {key: 'contacts', value: ['private']},
-      {key: 'channel', value: 'web'}]}));
-    assertThat(requests[0].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1}], channel: 'web'});
-- name: S-4d Unknown sends only anonymous events unless consent is required
+    const details = {account: {id: 'A'}, contacts: [{email: 'sample'}]};
+    const item = {item_id: 'A', quantity: 2, color: 'blue', userId: 'U', details: details};
+    ev = {event_name: 'purchase', user_id: 'U', ip_override: '198.51.100.7', client_id: 'C',
+      ga_session_id: 'S', items: [item], method: details, page_location: 'https://shop.example.com/?uid=U',
+      page_referrer: 'https://example.com/', page_title: ['Shop'], extra: 'unused'};
+    ['denied', 'unknown'].forEach(function (status, i) {
+      runCode(withData({consentStatus: status, sendAllEventData: true, customParameters: [
+        {key: 'userId', value: 'U'}, {key: 'X-Forwarded-For', value: 'custom'},
+        {key: 'coupon', value: [details]}, {key: 'user_data', value: details}]}));
+      const r = requests[i];
+      assertThat(r.body.payload.data).isEqualTo({items: [item], method: details, userId: 'U',
+        'X-Forwarded-For': 'custom', coupon: [details], user_data: details});
+      assertThat(r.body.payload.url).isEqualTo(ev.page_location);
+      assertThat(r.body.payload.referrer).isEqualTo(ev.page_referrer);
+      assertThat(r.body.payload.title).isEqualTo('Shop');
+      assertThat(r.body.payload.userId).isUndefined();
+      assertThat(r.opts.headers['X-Forwarded-For']).isUndefined();
+      assertThat(r.opts.headers['x-hrd-session-id']).isUndefined();
+      assertThat(r.opts.headers['x-hrd-consent']).isEqualTo(status === 'denied' ? 'denied' : undefined);
+    });
+- name: S-4d Unknown sends events without added identifiers unless consent is required
   code: |-
     ev = {event_name: 'login', user_id: 'private', client_id: '123', ga_session_id: '456', email: 'private'};
     runCode(withData({sendAllEventData: true}));
@@ -908,27 +894,14 @@ scenarios:
     assertThat(requests[0].opts.headers['x-hrd-session-id']).isUndefined();
     assertThat(requests[0].body.payload.userId).isUndefined();
     assertThat(requests[0].body.payload.data).isEqualTo({});
-- name: S-4e Denied and unknown filter custom parameters and drop all item extras
-  code: |-
-    const item = {item_id: 'A', color: 'blue'};
-    const params = [{key: 'campaign_name', value: 'sale'}];
-    ['customer_id', 'full_name', 'postal_code', 'name', 'first_name', 'last_name', 'zip', 'postcode', 'Postal-Code'].forEach(function (key) {
-      item[key] = 'private';
-      params.push({key: key, value: 'private'});
-    });
-    ['denied', 'unknown'].forEach(function (state, i) {
-      ev = {event_name: 'purchase', items: [item]};
-      runCode(withData({consentStatus: state, customParameters: params}));
-      assertThat(requests[i].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1}], campaign_name: 'sale'});
-    });
-- name: S-4f Anonymous leads exclude identifiers and nested extras
+- name: S-4f Lead records pass through for every consent status
   code: |-
     const lead = {lead_id: 'L', category: 'demo', email: 'private', user_id: 'private', details: {phone: 'private'}};
     ev = {event_name: 'generate_lead', leads: [lead]};
     runCode(base);
     runCode(withData({consentStatus: 'denied'}));
     runCode(withData({consentStatus: 'granted'}));
-    assertThat(requests[0].body.payload.data.leads).isEqualTo([{lead_id: 'L', category: 'demo'}]);
+    assertThat(requests[0].body.payload.data.leads).isEqualTo([lead]);
     assertThat(requests[1].body.payload.data.leads).isEqualTo(requests[0].body.payload.data.leads);
     assertThat(requests[2].body.payload.data.leads).isEqualTo([lead]);
 - name: S-4g Granted preserves unknown item fields
@@ -937,14 +910,14 @@ scenarios:
     ev = {event_name: 'purchase', items: [item]};
     runCode(withData({consentStatus: 'granted'}));
     assertThat(requests[0].body.payload.data.items).isEqualTo([item]);
-- name: S-4h Ecommerce leads follow consent
+- name: S-4h Ecommerce leads pass through for every consent status
   code: |-
     const lead = {lead_id: 'L', category: 'demo', email: 'private', details: {phone: 'private'}};
     ev = {event_name: 'generate_lead', ecommerce: {leads: [lead]}};
     runCode(base);
     runCode(withData({consentStatus: 'denied'}));
     runCode(withData({consentStatus: 'granted'}));
-    assertThat(requests[0].body.payload.data).isEqualTo({leads: [{lead_id: 'L', category: 'demo'}]});
+    assertThat(requests[0].body.payload.data).isEqualTo({leads: [lead]});
     assertThat(requests[1].body.payload.data).isEqualTo(requests[0].body.payload.data);
     assertThat(requests[2].body.payload.data).isEqualTo({leads: [lead]});
 - name: S-4i Top-level leads take precedence even when empty
@@ -955,6 +928,18 @@ scenarios:
     runCode(base);
     assertThat(requests[0].body.payload.data.leads).isEqualTo([{lead_id: 'A'}]);
     assertThat(requests[1].body.payload.data.leads).isEqualTo([]);
+- name: S-4l Ecommerce lead siblings fill only missing fields
+  code: |-
+    ev = {event_name: 'generate_lead', value: 0, lead_source: 'top', ecommerce: {
+      leads: [{lead_id: 'L'}], value: '15', currency: 'try', tax: '1', shipping: '2', coupon: 'sale',
+      transaction_id: 'T', lead_id: 'L', lead_source: 'nested', method: {uid: 'private'}}};
+    runCode(base);
+    assertThat(requests[0].body.payload.data).isEqualTo({leads: [{lead_id: 'L'}], value: 0, currency: 'TRY',
+      tax: 1, shipping: 2, coupon: 'sale', transaction_id: 'T', lead_id: 'L', lead_source: 'top', method: ev.ecommerce.method});
+    ev.value = undefined;
+    runCode(withData({consentStatus: 'granted'}));
+    assertThat(requests[1].body.payload.data.value).isEqualTo(15);
+    assertThat(requests[1].body.payload.data.method).isEqualTo(ev.ecommerce.method);
 - name: S-5 GA4 items are used even when x-ga-mp1-* keys exist, without duplicates
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, currency: 'try', value: 10,
@@ -963,6 +948,40 @@ scenarios:
     runCode(base);
     assertThat(requests[0].body.payload.data).isEqualTo({currency: 'TRY', value: 10,
       items: [{item_id: 'SKU-1', item_name: 'Shirt', item_brand: 'Acme', item_category: 'Apparel', price: 10, quantity: 1}]});
+- name: S-5b Ecommerce items work without leads and top-level items take precedence
+  code: |-
+    const item = {item_id: 'A', quantity: 1, details: {customer_id: 'C'}};
+    ev = {event_name: 'purchase', ecommerce: {items: [item]}};
+    runCode(withData({consentStatus: 'denied'}));
+    assertThat(requests[0].body.payload.data.items).isEqualTo([item]);
+    ev.items = [];
+    runCode(base);
+    assertThat(requests[1].body.payload.data.items).isEqualTo([]);
+- name: S-5c Nested purchase items carry ecommerce fields with top-level precedence
+  code: |-
+    const item = {item_id: 'A', quantity: 1};
+    ev = {event_name: 'purchase', ecommerce: {transaction_id: 'T', currency: 'USD', value: 50, items: [item]}};
+    runCode(base);
+    assertThat(requests[0].body.payload.data).isEqualTo(ev.ecommerce);
+    ev.value = 0;
+    ev.currency = 'EUR';
+    runCode(base);
+    assertThat(requests[1].body.payload.data).isEqualTo({transaction_id: 'T', currency: 'EUR', value: 0, items: [item]});
+- name: S-5d Items inherit custom list fields unless explicitly set
+  code: |-
+    ev = {event_name: 'view_item_list', item_list_id: 'old', item_list_name: 'Old',
+      items: [{item_id: 'A'}, {item_id: 'B', item_list_id: 'own', item_list_name: 'Own'}]};
+    runCode(withData({customParameters: [{key: 'item_list_id', value: 'new'}, {key: 'item_list_name', value: 'New'}]}));
+    assertThat(requests[0].body.payload.data.items).isEqualTo([
+      {item_id: 'A', quantity: 1, item_list_id: 'new', item_list_name: 'New'},
+      {item_id: 'B', quantity: 1, item_list_id: 'own', item_list_name: 'Own'}]);
+- name: S-5e Custom items replace ecommerce items and use final list fields
+  code: |-
+    ev = {event_name: 'purchase', ecommerce: {items: [{item_id: 'old'}], item_list_name: 'Sale'}};
+    runCode(withData({customParameters: [{key: 'items', value: [{item_id: 'A', price: '12.50'}]},
+      {key: 'item_list_id', value: 'new'}]}));
+    assertThat(requests[0].body.payload.data.items).isEqualTo([
+      {item_id: 'A', price: 12.5, quantity: 1, item_list_id: 'new', item_list_name: 'Sale'}]);
 - name: S-6 Only x-ga-mp1-* keys omits items with a debug warning and still sends
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, 'x-ga-mp1-pr1': 'idSKU-1~nmShirt'};
@@ -983,6 +1002,15 @@ scenarios:
     ev = {event_name: 'generate_lead', lead_id: 'L', transaction_id: 'T', event_id: 'E', value: 50};
     runCode(withData({mapEcommerce: false}));
     assertThat(requests[0].body.payload.data).isEqualTo({lead_id: 'L', transaction_id: 'T', event_id: 'E', value: 50});
+- name: S-7b2 Trial days use the final integer value or are dropped
+  code: |-
+    ev = {event_name: 'sign_up', trial_days: '7'};
+    runCode(base);
+    runCode(withData({customParameters: [{key: 'trial_days', value: '14'}]}));
+    runCode(withData({customParameters: [{key: 'trial_days', value: 'invalid'}]}));
+    assertThat(requests[0].body.payload.data.trial_days).isEqualTo(7);
+    assertThat(requests[1].body.payload.data.trial_days).isEqualTo(14);
+    assertThat(requests[2].body.payload.data.trial_days).isUndefined();
 - name: S-7c Mapped scroll and native scroll use numeric thresholds
   code: |-
     ev = {event_name: 'scroll', percent_scrolled: '90'};
@@ -1038,9 +1066,26 @@ scenarios:
   code: |-
     ev = {event_name: 'purchase', items: [{}], ecommerce: {leads: [{lead_id: 'L'}]}};
     runCode(base);
+    ev = {event_name: 'purchase', ecommerce: {items: [{}], leads: [{lead_id: 'L'}]}};
+    runCode(base);
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-7g3 Non-object leads still conflict with items
+  code: |-
+    ev = {event_name: 'purchase', items: [{item_id: 'A'}], leads: ['L1']};
+    runCode(base);
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-7g4 Clearing items by override preserves all ecommerce lead entries
+  code: |-
+    const leads = ['L1', null, {lead_id: 'L2'}];
+    ev = {event_name: 'generate_lead', ecommerce: {items: [{item_id: 'A'}], leads: leads}};
+    runCode(withData({customParameters: [{key: 'items', value: []}]}));
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+    assertThat(requests[0].body.payload.data).isEqualTo({items: [], leads: leads});
 - name: S-7h Native refunds skip successfully
   code: |-
     ev = {event_name: 'refund'};
@@ -1101,6 +1146,13 @@ scenarios:
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
     assertThat(logged('skipped: bot-request')).isTrue();
+- name: S-8c2 Unrecognised skip reasons stay out of Preview
+  code: |-
+    response = {statusCode: 202, body: '{"data":{"skipped":true,"reason":"private"}}'};
+    ev = {event_name: 'page_view'};
+    runCode(base);
+    assertThat(logged('private')).isFalse();
+    assertApi('gtmOnFailure').wasCalled();
 - name: S-8d Timeout or network error calls gtmOnFailure
   code: |-
     responseMode = 'reject';
@@ -1191,13 +1243,20 @@ scenarios:
 - name: S-8m Invalid tracking domains cannot override the collect endpoint
   code: |-
     ev = {event_name: 'page_view'};
-    ['http://t.example.com', 'https://t.example.com/path', 'https://t.example.com?consent=granted',
+    ['http://t.example.com', 'https://user@t.example.com/path', 'https://t.example.com/p?', 'https://t.example.com?consent=granted',
       'https://t.example.com#fragment', 'invalid'].forEach(function (domain) {
       runCode(withData({trackingDomain: domain}));
     });
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8n HTTPS tracking paths keep their prefix
+  code: |-
+    ev = {event_name: 'page_view'};
+    ['https://t.example.com/path', 'https://t.example.com/path///'].forEach(function (domain, i) {
+      runCode(withData({trackingDomain: domain}));
+      assertThat(requests[i].url).isEqualTo('https://t.example.com/path/collect/');
+    });
 - name: S-9 Only the map renames events and login adds raw traits separately
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
@@ -1283,6 +1342,26 @@ scenarios:
     assertThat(requests[6].body.type).isEqualTo('identify');
     assertThat(requests[6].body.payload.userId).isEqualTo('U');
     assertThat(requests[6].body.payload.data).isEqualTo({city: 'Izmir'});
+- name: S-9h Incoming and mapped identify names are ordinary events
+  code: |-
+    ev = {event_name: 'identify', user_id: 'U'};
+    runCode(withData({consentStatus: 'denied', identifyLoggedInUsers: true}));
+    ev.event_name = 'login';
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true,
+      eventNameMap: [{from: 'login', to: 'identify'}]}));
+    assertThat(requests.length).isEqualTo(2);
+    requests.forEach(function (r) {
+      assertThat(r.body.type).isEqualTo('event');
+      assertThat(r.body.eventName).isEqualTo('identify');
+    });
+- name: S-9f Blank user IDs do not identify users
+  code: |-
+    ['login', 'sign_up', 'purchase'].forEach(function (name) {
+      ev = {event_name: name, user_id: '  \t\n '};
+      runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    });
+    assertThat(requests.length).isEqualTo(3);
+    requests.forEach(function (r) { assertThat(r.body.payload.userId).isUndefined(); });
 - name: S-10 Debug off writes no console logs
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, 'x-ga-mp1-pr1': 'x', items: [{item_name: 'no id'}]};

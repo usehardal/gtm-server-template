@@ -156,6 +156,11 @@ function verify(dir, kind) {
     const rr = perms.find((p) => p.instance.key.publicId === 'read_request');
     const hdrs = rr.instance.param.find((x) => x.key === 'headerWhitelist').value.listItem.map((m) => m.mapValue[0].string);
     ok(deepEqual(hdrs, ['user-agent']), 'read_request header whitelist = user-agent only');
+    const domain = all.find((p) => p.name === 'trackingDomain');
+    const domainRx = new RegExp(domain.valueValidators.find((v) => v.type === 'REGEX').args[0]);
+    ok(['{{Tracking URL}}', 'https://t.example.com', 'https://t.example.com/path///'].every((url) => domainRx.test(url)) &&
+      ['http://t.example.com', 'https://user@t.example.com/path', 'https://t.example.com/p?', 'https://t.example.com/#fragment']
+        .every((url) => !domainRx.test(url)), 'trackingDomain accepts HTTPS paths and variables, rejects unsafe URLs');
     for (const name of ['tenantId', 'sourceId']) {
       const validator = all.find((p) => p.name === name).valueValidators.find((v) => v.type === 'REGEX');
       const rx = validator && new RegExp(validator.args[0]);
@@ -166,7 +171,7 @@ function verify(dir, kind) {
     ok(!/\bdev-\d+|virgo-api|src\/modules\/collect|\.patch\b/i.test(out[jsKey] + out.NOTES + readme),
       'no internal references in template or README');
     const ch = all.find((p) => p.name === 'consentHandling');
-    ok(ch.defaultValue === 'always', 'consentHandling default = always (anonymous when denied)');
+    ok(ch.defaultValue === 'always', 'consentHandling default = always');
   }
   try { tests = yaml.load(out.TESTS); ok(true, 'TESTS is valid YAML'); } catch (e) { ok(false, 'TESTS YAML: ' + e.message); }
   const meta = yaml.load(fs.readFileSync(path.join(root, dir, 'metadata.yaml'), 'utf8'));
@@ -177,7 +182,7 @@ function verify(dir, kind) {
   console.log('  -- test scenarios');
   const results = {};
   for (const sc of tests.scenarios) {
-    const id = sc.name.split(' ')[0].replace(/[a-z]$/, '');
+    const id = sc.name.split(' ')[0].replace(/[a-z]\d*$/, '');
     try { runScenario(code, tests.setup || '', sc.code); console.log('  PASS ' + sc.name); results[id] = results[id] !== false; } catch (e) { failures++; console.log('  FAIL ' + sc.name + ': ' + e.message); results[id] = false; }
   }
   return { results, scenarios: tests.scenarios.length };
