@@ -1,0 +1,7 @@
+# Community Template Gallery metadata.
+# Replace the sha with the release commit of the public repo before submitting.
+homepage: "https://usehardal.com"
+documentation: "https://docs.usehardal.com/setup/api"
+versions:
+  - sha: REPLACE_WITH_RELEASE_COMMIT_SHA
+    changeNotes: "Initial release with automatic GA4 item and lead mapping, consent controls and optional identification on login and sign_up."
