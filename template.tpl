@@ -23,7 +23,7 @@ ___INFO___
     "displayName": "Hardal",
     "thumbnail": "data:image/png;base64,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"
   },
-  "description": "Send GA4 / Data Client events from server-side GTM to your first-party Hardal /collect endpoint with ecommerce auto-mapping, Consent Mode aware anonymous measurement and identify.",
+  "description": "Send GA4 / Data Client events from server-side GTM to your first-party Hardal /collect endpoint with ecommerce auto-mapping, consent-based anonymous measurement and identify.",
   "containerContexts": [
     "SERVER"
   ]
@@ -304,6 +304,34 @@ ___TEMPLATE_PARAMETERS___
     ]
   },
   {
+    "type": "SELECT",
+    "name": "consentStatus",
+    "displayName": "Consent status",
+    "simpleValueType": true,
+    "defaultValue": "unknown",
+    "selectItems": [
+      {"value": "unknown", "displayValue": "Not set (unknown)"},
+      {"value": "granted", "displayValue": "granted"},
+      {"value": "denied", "displayValue": "denied"},
+      {"value": "variable", "displayValue": "From variable"}
+    ],
+    "help": "Only this setting grants or denies consent. The tag ignores GA4 signals (x-ga-gcs / consent_state) because Google can report unset consent as granted."
+  },
+  {
+    "type": "TEXT",
+    "name": "consentVariable",
+    "displayName": "Consent variable",
+    "simpleValueType": true,
+    "enablingConditions": [
+      {
+        "paramName": "consentStatus",
+        "paramValue": "variable",
+        "type": "EQUALS"
+      }
+    ],
+    "help": "Map a variable or event data field with the visitor’s actual choice (granted, denied, true or false). Other values count as unknown."
+  },
+  {
     "type": "RADIO",
     "name": "consentHandling",
     "displayName": "Consent handling",
@@ -312,12 +340,12 @@ ___TEMPLATE_PARAMETERS___
     "radioItems": [
       {
         "value": "always",
-        "displayValue": "Send always (anonymous unless analytics_storage is granted)",
+        "displayValue": "Send always (anonymous unless consent is granted)",
         "help": "Denied and unknown consent omit user ID, client IP and session ID."
       },
       {
         "value": "required",
-        "displayValue": "Only when analytics_storage is granted"
+        "displayValue": "Only when granted (skip otherwise)"
       }
     ]
   },
@@ -454,26 +482,15 @@ function parseCurrency(v) {
   return str;
 }
 
-// Consent: consent_state.analytics_storage first, then x-ga-gcs, else unknown.
-// x-ga-gcs = 'G1' + ad_storage (0-based index 2) + analytics_storage (0-based index 3).
-function toConsent(v) {
-  if (v === 'unknown') return 'unknown';
-  if (v === true || v === 'granted') return 'granted';
-  if (v === false || v === 'denied') return 'denied';
-  return undefined;
-}
-
 function readConsent() {
-  const cs = ev.consent_state;
-  if (getType(cs) === 'object') {
-    const c = toConsent(cs.analytics_storage);
-    if (c) return c;
-  }
-  const gcs = ev['x-ga-gcs'];
-  if (getType(gcs) === 'string' && gcs.length >= 4 && gcs.slice(0, 2) === 'G1') {
-    if (gcs.slice(3, 4) === '1') return 'granted';
-    if (gcs.slice(3, 4) === '0') return 'denied';
-  }
+  const status = data.consentStatus;
+  if (status === 'granted' || status === 'denied') return status;
+  if (status !== 'variable') return 'unknown';
+
+  const value = data.consentVariable;
+  const choice = getType(value) === 'string' ? value.trim().toLowerCase() : value;
+  if (choice === true || choice === 'true' || choice === 'granted') return 'granted';
+  if (choice === false || choice === 'false' || choice === 'denied') return 'denied';
   return 'unknown';
 }
 
@@ -928,48 +945,73 @@ ___SERVER_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: S-1 x-ga-gcs is read at 0-based index 3 (analytics_storage) only
+- name: S-1 GA4 flags alone never set consent
   code: |-
-    const cases = [['G111', 'granted'], ['G101', 'granted'], ['G110', 'denied'], ['G100', 'denied'], ['G1--', undefined], [undefined, undefined]];
+    const cases = ['G111', 'G101', 'G110', 'G100', 'G1--', undefined];
     for (let i = 0; i < cases.length; i++) {
       ev = {event_name: 'page_view', user_agent: UA, page_location: 'https://shop.example.com/p'};
-      if (cases[i][0] !== undefined) ev['x-ga-gcs'] = cases[i][0];
+      if (cases[i] !== undefined) ev['x-ga-gcs'] = cases[i];
       runCode(base);
-      assertThat(requests[i].opts.headers['x-hrd-consent']).isEqualTo(cases[i][1]);
+      assertThat(requests[i].opts.headers['x-hrd-consent']).isUndefined();
     }
     assertThat(requests.length).isEqualTo(6);
-- name: S-2 consent_state.analytics_storage wins over x-ga-gcs
+- name: S-2 Explicit consent overrides conflicting GA4 signals
   code: |-
-    ev = {event_name: 'page_view', user_agent: UA, 'x-ga-gcs': 'G100', consent_state: {analytics_storage: true}};
-    runCode(base);
-    ev = {event_name: 'page_view', user_agent: UA, 'x-ga-gcs': 'G111', consent_state: {analytics_storage: false}};
-    runCode(base);
+    ev = {event_name: 'page_view', user_agent: UA, 'x-ga-gcs': 'G100', consent_state: {analytics_storage: false}};
+    runCode(withData({consentStatus: 'granted', consentHandling: 'required'}));
+    ev = {event_name: 'page_view', user_agent: UA, 'x-ga-gcs': 'G111', consent_state: {analytics_storage: true}};
+    runCode(withData({consentStatus: 'denied'}));
     assertThat(requests[0].opts.headers['x-hrd-consent']).isEqualTo('granted');
     assertThat(requests[1].opts.headers['x-hrd-consent']).isEqualTo('denied');
-- name: S-2b Explicit unknown takes precedence over a grant in GCS
+- name: S-2b GA4 defaults and an inactive variable cannot grant consent
   code: |-
-    ev = {event_name: 'login', consent_state: {analytics_storage: 'unknown'}, 'x-ga-gcs': 'G111', user_id: 'private'};
+    ev = {event_name: 'login', consent_state: {analytics_storage: true}, 'x-ga-gcs': 'G111',
+      user_id: 'private', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999'};
     runCode(base);
-    assertThat(requests[0].opts.headers['x-hrd-consent']).isUndefined();
-    assertThat(requests[0].body.payload.userId).isUndefined();
-- name: S-2c Truthy strings and numbers do not grant consent
+    runCode(withData({consentHandling: 'required'}));
+    runCode(withData({identifyMode: true}));
+    ['unknown', '', 'invalid'].forEach(function (status) {
+      runCode(withData({consentStatus: status, consentVariable: 'granted'}));
+    });
+    assertThat(requests.length).isEqualTo(4);
+    requests.forEach(function (r) {
+      assertThat(r.opts.headers['x-hrd-consent']).isUndefined();
+      assertThat(r.opts.headers['X-Forwarded-For']).isUndefined();
+      assertThat(r.opts.headers['x-hrd-session-id']).isUndefined();
+      assertThat(r.body.payload.userId).isUndefined();
+    });
+- name: S-2c Event consent_state alone is ignored
   code: |-
-    ev = {event_name: 'login', consent_state: {analytics_storage: 'true'}};
-    runCode(withData({consentHandling: 'required'}));
-    ev = {event_name: 'login', consent_state: {analytics_storage: 1}};
-    runCode(withData({consentHandling: 'required'}));
-    assertThat(requests.length).isEqualTo(0);
+    [true, false, 'true', 1, 'granted', 'denied', 'unknown'].forEach(function (value, i) {
+      ev = {event_name: 'login', consent_state: {analytics_storage: value}};
+      runCode(base);
+      assertThat(requests[i].opts.headers['x-hrd-consent']).isUndefined();
+      runCode(withData({consentHandling: 'required'}));
+      assertThat(requests.length).isEqualTo(i + 1);
+    });
+- name: S-2d Consent variable accepts only explicit choices
+  code: |-
+    ev = {event_name: 'login', user_id: 'USR_1', 'x-ga-gcs': 'G111'};
+    const cases = [[' Granted ', 'granted'], [true, 'granted'], [' TRUE ', 'granted'],
+      [' Denied ', 'denied'], [false, 'denied'], [' FALSE ', 'denied'],
+      [undefined, undefined], ['', undefined], ['  ', undefined], ['unknown', undefined],
+      ['yes', undefined], [1, undefined], [['granted'], undefined]];
+    cases.forEach(function (pair, i) {
+      runCode(withData({consentStatus: 'variable', consentVariable: pair[0]}));
+      assertThat(requests[i].opts.headers['x-hrd-consent']).isEqualTo(pair[1]);
+      assertThat(requests[i].body.payload.userId).isEqualTo(pair[1] === 'granted' ? 'USR_1' : undefined);
+    });
 - name: S-3 Consent handling = required and consent denied sends nothing
   code: |-
-    ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G100', transaction_id: 'T1'};
-    runCode(withData({consentHandling: 'required'}));
+    ev = {event_name: 'purchase', user_agent: UA, transaction_id: 'T1'};
+    runCode(withData({consentStatus: 'denied', consentHandling: 'required'}));
     assertThat(requests.length).isEqualTo(0);
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
 - name: S-4 Denied with Send always is sent anonymously (no userId, no X-Forwarded-For)
   code: |-
-    ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G100', user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
-    runCode(base);
+    ev = {event_name: 'purchase', user_agent: UA, user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
+    runCode(withData({consentStatus: 'denied'}));
     const r = requests[0];
     assertThat(r.url).isEqualTo('https://analytics.example.com/collect/');
     assertThat(r.opts.method).isEqualTo('POST');
@@ -986,10 +1028,10 @@ scenarios:
     assertThat(r.body.payload.data).isEqualTo({transaction_id: 'T1'});
 - name: S-4b Granted forwards userId and X-Forwarded-For (ip_override first)
   code: |-
-    ev = {event_name: 'purchase', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
-    runCode(base);
-    ev = {event_name: 'purchase', 'x-ga-gcs': 'G111', transaction_id: 'T2'};
-    runCode(base);
+    ev = {event_name: 'purchase', user_agent: UA, user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
+    runCode(withData({consentStatus: 'granted'}));
+    ev = {event_name: 'purchase', transaction_id: 'T2'};
+    runCode(withData({consentStatus: 'granted'}));
     assertThat(requests[0].opts.headers['x-hrd-session-id']).isEqualTo(SESSION_UUID);
     assertThat(requests[0].body.payload.userId).isEqualTo('USR_1');
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('198.51.100.7');
@@ -997,11 +1039,11 @@ scenarios:
     assertThat(requests[1].opts.headers['User-Agent']).isEqualTo('UA-from-request');
 - name: S-4c Denied filters send-all, custom parameters and item extras
   code: |-
-    ev = {event_name: 'purchase', consent_state: {analytics_storage: 'denied'},
+    ev = {event_name: 'purchase',
       email: 'private', sha256_phone_number: 'hash', ip_address: 'private', extra: 'unused',
       items: [{item_id: 'A', color: 'blue', phone_number: 'private', userId: 'private',
         sha256_email_address: 'hash', client_ip: 'private', details: {email: 'private'}}]};
-    runCode(withData({sendAllEventData: true, customParameters: [
+    runCode(withData({consentStatus: 'denied', sendAllEventData: true, customParameters: [
       {key: 'email_address', value: 'private'}, {key: 'user_data', value: 'private'},
       {key: 'ipOverride', value: 'private'}, {key: 'X-Forwarded-For', value: 'private'}, {key: 'contacts', value: ['private']},
       {key: 'channel', value: 'web'}]}));
@@ -1027,8 +1069,8 @@ scenarios:
       params.push({key: key, value: 'private'});
     });
     ['denied', 'unknown'].forEach(function (state, i) {
-      ev = {event_name: 'purchase', consent_state: {analytics_storage: state}, items: [item]};
-      runCode(withData({customParameters: params}));
+      ev = {event_name: 'purchase', items: [item]};
+      runCode(withData({consentStatus: state, customParameters: params}));
       assertThat(requests[i].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1, color: 'blue'}], campaign_name: 'sale'});
     });
 - name: S-5 GA4 items are used even when x-ga-mp1-* keys exist, without duplicates
@@ -1145,9 +1187,9 @@ scenarios:
     runCode(withData({eventNameMap: [{from: 'form_submit', to: 'generate_lead'}]}));
     ev = {event_name: 'anything', user_agent: UA};
     runCode(withData({eventNameMode: 'override', eventNameOverride: 'sign_up'}));
-    ev = {event_name: 'login', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_7',
+    ev = {event_name: 'login', user_agent: UA, user_id: 'USR_7',
       user_data: {email_address: ' Alex@Example.com ', phone_number: '+90 555 000 00 00', address: {first_name: 'Alex', city: 'Ankara'}}};
-    runCode(withData({identifyMode: true}));
+    runCode(withData({consentStatus: 'granted', identifyMode: true}));
     assertThat([requests[0].body.type, requests[0].body.eventName]).isEqualTo(['page_view', 'page_view']);
     assertThat([requests[1].body.type, requests[1].body.eventName]).isEqualTo(['event', 'generate_lead']);
     assertThat([requests[2].body.type, requests[2].body.eventName]).isEqualTo(['event', 'sign_up']);
@@ -1164,12 +1206,12 @@ scenarios:
     });
 - name: S-9b Identify with hashIdentifiers on sends SHA-256 email and phone (trimmed, lowercased)
   code: |-
-    ev = {event_name: 'login', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_7',
+    ev = {event_name: 'login', user_agent: UA, user_id: 'USR_7',
       user_data: {email_address: ' Alex@Example.com ', phone_number: '+90 555 000 00 00', address: {first_name: 'Alex', city: 'Ankara'}}};
-    runCode(withData({identifyMode: true, hashIdentifiers: true}));
-    ev = {event_name: 'login', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_8',
+    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
+    ev = {event_name: 'login', user_agent: UA, user_id: 'USR_8',
       user_data: {email_address: sha256Sync('b@example.com', {outputEncoding: 'hex'})}};
-    runCode(withData({identifyMode: true, hashIdentifiers: true}));
+    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
     assertThat(requests[0].body.type).isEqualTo('identify');
     assertThat(requests[0].body.payload.data).isEqualTo({
       email: sha256Sync('alex@example.com', {outputEncoding: 'hex'}),
@@ -1182,10 +1224,10 @@ scenarios:
   code: |-
     const email = sha256Sync('alex@example.com', {outputEncoding: 'hex'});
     const phone = sha256Sync('+905550000000', {outputEncoding: 'hex'});
-    ev = {event_name: 'identify', user_agent: UA, 'x-ga-gcs': 'G111', user_id: 'USR_7',
+    ev = {event_name: 'identify', user_agent: UA, user_id: 'USR_7',
       user_data: {sha256_email_address: email, sha256_phone_number: phone}};
-    runCode(withData({identifyMode: true}));
-    runCode(withData({identifyMode: true, hashIdentifiers: true}));
+    runCode(withData({consentStatus: 'granted', identifyMode: true}));
+    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
     assertThat(requests[0].body.payload.data).isEqualTo({email: email, phone: phone});
     assertThat(requests[1].body.payload.data).isEqualTo({email: email, phone: phone});
 - name: S-10 Debug off writes no console logs

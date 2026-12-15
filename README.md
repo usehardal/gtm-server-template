@@ -35,7 +35,9 @@ Official server-side Google Tag Manager tag for [Hardal](https://usehardal.com).
 | Send all event data | Off | only applies with granted consent. Review extra fields for personal data before enabling |
 | Identify mode | Off | sends `type: identify` only when consent is granted |
 | SHA-256 hash email and phone | Off | identify mode only; see Identify mode below |
-| Consent handling | **Send always** | events are anonymous unless consent is granted |
+| Consent status | Not set (unknown) | Choose `granted`, `denied` or **From variable** |
+| Consent variable | empty | For **From variable**, map the visitor’s choice using a variable or Event Data field |
+| Consent handling | **Send always** | send anonymously unless granted, or choose **Only when granted** to skip other events |
 | Forward client IP | On | only applied when consent is granted |
 | Optimistic | Off | call success without waiting for the response |
 | Timeout | 3000 ms | shorter than the 15000 ms `sendHttpRequest` default |
@@ -45,10 +47,12 @@ Official server-side Google Tag Manager tag for [Hardal](https://usehardal.com).
 
 ## Consent
 
-Consent comes from `consent_state.analytics_storage` first, then from the GA4 `x-ga-gcs` value, else **unknown**. The tag translates GA4 boolean `true` and `false` to `granted` and `denied`. An explicit `unknown` takes precedence over the GA4 flag. `x-ga-gcs` is `G1` + ad_storage (0-based index 2) + analytics_storage (0-based index 3); `1` at index 3 means granted, `0` means denied and an unset flag means unknown.
+Only **Consent status** grants or denies consent. Google can report unset consent as granted (for example, `G111` before a visitor chooses), so the tag ignores GA4’s `x-ga-gcs` and `consent_state` on their own.
+
+Choose **From variable** to use the visitor’s actual choice. The tag treats `granted` or `true` as granted and `denied` or `false` as denied. It accepts booleans and ignores case and surrounding whitespace in strings. Missing, empty, `unknown` or unrecognised values count as **unknown**.
 
 - **Granted:** `x-hrd-consent: granted`, `payload.userId` from `user_id`, and `X-Forwarded-For` from `ip_override` (or the request IP) when *Forward client IP* is on.
-- **Denied** sends `x-hrd-consent: denied`. **Unknown** omits the header so no decision is recorded.
+- **Denied** sends `x-hrd-consent: denied`. **Unknown** omits the header.
 - **Send always** sends both denied and unknown events without user ID, client IP or session ID. It ignores *Send all event data* and drops custom parameters and item extras with identity-related names or object or array values.
 - **Only when granted:** denied and unknown events are skipped. Identify mode always requires a grant.
 
@@ -93,6 +97,7 @@ No cookies are read or written.
 
 ## Known limitations
 
+- v1 does not support `refund` because the tag only passes through what GA4 sends.
 - When there is no consent decision, the tag sends no consent value. Hardal's collector may then apply consent the visitor previously granted, as recorded in their identity cookie.
 - GTM checks UUIDs in the editor. The tag does not recheck variable values at runtime. Use a tracking domain without a query or fragment and a plain collect path. Query parameters can override headers.
 - The anonymous filter checks common field names. It cannot detect unusual aliases or personal data inside ordinary values, URLs or titles. Keep those fields and dedup IDs free of personal data.
