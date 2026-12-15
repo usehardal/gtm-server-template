@@ -23,7 +23,7 @@ ___INFO___
     "displayName": "Hardal",
     "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAAAXNSR0IArs4c6QAAEpVJREFUeF7tnXl0FUUWxr9skIQQkSARt1HchazIogQUEUEU5QwjcEQggJCgmLBvKgooIrLI4pFFNkUHGBdEXFBZDIsOQkgIyMi4DIgDCQkgQkLI8ubcxjgh5L10v1ev6nW92+fwF93VVd/9vUr1rXtvBRx0THKAL1ZAEwUCGGhNLMnDMBRgoBkErRRgoLUyJw+GgWYGtFKAgdbKnDwYBpoZ0EoBBlorc/JgGGhmQCsFGGitzMmDYaCZAa0UYKC1MicPhoFmBrRSgIHWypw8GAaaGdBKAQZaK3PyYBhoZkArBRhorczJg2GgmQGtFGCgtTInD4aBZga0UoCB1sqcPBgGmhnQSgEGWitz8mAYaGZAKwUYaK3MyYNhoJkBrRRgoLUyJw+GgWYGtFKAgdbKnDwYBpoZ0EoBBlorc/JgGGhmQCsFGGitzMmDYaCZAa0UYKC1MicPhoFmBrRSgIHWypw8GAaaGdBKAQZaK3PyYBhoRQw4HMC54jLjX2lJOcrLHCh3OBBAR5MFBiA4OBAhtQJRq3YQgkMCFfXSfq9loCXbrKiwFFlf5yJ7Ry5+2HcC/z10Gvm5RTh9qhjFZ8sQGBiA0LBg1IuqjeirInBN40jcHFMfzVo3QuNb6iEwiJDny5kCDLQkNmgm/nDFASyZkY0TBcUoLSkDzdJmLoI4pFYQElpFY8SUlgbYfFWvAAPtZTJOnypBxmeHsOK1vTiQU2AaYmfdoqVIx26N0TPlNtyW0MDLvbdf8wy0F212ouAsXhy6Hds3HEZxUamwNwUEAFENw9HrySbo9URTBPEy5E9tGWhhmP2/IYfDgb078zG2/yYcPXzaC2843yQtRXo8fhsGP52IOnVDvPYeOzXMQHvBWln/zMPzT2Tgl59OeaH1C5skT0i7Ltfi6Zl3IiKyltff5+svYKAFWog+8nJ2HkNKl08Md5zMa8DIeAwenwhajvjzxUALtP7OLUcwOX0rDv/8u8BWzTUV3yoaM9++F5fUr23uAU3vYqAFGXZfZj7Suq/HyYJiQS1aa+bGJvUxe1UHRF9Zx9qDmt3NQAsw6LcZR/Bs6lc4dqRQQGvuNdHy7iswbfk9fr+OZqDd4+fPp/btzsfY5I3Gjp/Ka9L8tujc/QZeQx90TDK5X6XSXL73bke5A7u/ycWQbuuNLWtVV1h4MFLGJqD3UzGquuBT7+UZ2k1zZG7PxeS0LTj0o/ddc866SC67J59phkcHN0FQMAcwkU4MtBtA0wfg450/lu6aq9xVcs+lT2zOM3MV+zHQFoGmD8DJaVvx60H5rrmKroZHhGDQ6HiGuRrbMdAWgN6bmY/hj36BgtwiC0+Jv3XopObomdLEiJfm60IFGGgTRNAOIG2ajB+wCcfzz5p4wju3ULzGwFE8M7tSl4E2wR5tZz8zcDMO/0fdMoO6STNzj0G3GVksfFWvAAPtggxyzWXvyMPgrp8p/QCsHRqEweMS0TuNXXM1/ZAZaBcK7dp2FC+kb1XqmquAudeQpkZ6Fl+uFWCgnehDrrnUhz5B4RlxgfnuwDh0YnMwzOaVY6Cr0WpHxhFMGrIFR35Rt53NH4DmIb7AP89b3xcKRzPzyN4bkPffM+4pKugp/gB0T0ieof/QjdKmdm09ilF9NuDUyXPuqSngKdmbJuSSPH3qHM78XoLQsCBcUj/U1gFODPQfEJI347nBctKmnHFfsZ0tc9Pkg+XfY/17P+FE/lkjLzGuZUNQ9otd07n8Hmiamfd8ewypD32q1DVXEWgkK2qutLQci6dnY+HLuy/6fbXpeDUmvd4WkZfaL/vF74GmHcAXhm6TktDqbGZWEQL6xvQsLJ25B2erKa9A2eRde9+E0S/fYbvtdb8Gmj4Ah3T7TOmauWIHUGYI6OtTMrHs1T1GTT1nF/m8B41NMLba7XT5LdDkmqM1s0pvhmzXHGWivzk3B/OnZJqq4BTVMAwzVrRHTPOGtmHaL4GmmXlM8kalfmZjZp7YHD1S5MVm0HqZgC4yuVlEH6mU1kXpXXa5/Apois3I/DoXQ3t8rnQH0Fgzj0mQFptBKWJvzsnB/JcyLXNJS48Vmx7GzbH1LT+r4gG/Ajrrm1xMHKI2bYrq0KWMTUTf9BhpdZ/feCULy2fnoPBMiVuMtbjrCsx7tyOCgn0/lsQvgKbNg727jmHQg/IrGlUmiGa7/sPjjFp0Mq7ycgcWTt2NRa9kefQ6CpBasv5B3BIb5VE7Mh72C6ApbYqi5lTGM9MyI3loLB6X5DUgmJfMzDZ8zZ6WJSM33sgpLY1YbF+/tAea0qaG9fhcaaYJQUBr5n7D46T5dcmTsXxOjscwVwD8UK8b8fSs1tKWSe7+cLQGmmbmpwdtVpoDSLEZfZ6KwcDRcvy59AH41twckK9Z5EVb4nP/0dHny/ZqCzS55sb136Q0O5uAooqgtJ1N61AZ16JpWYZHw90PQGd9bHR1BN7e/LDPF4PUDujzFY3y8ORf1adN9U2LRcq4BBkcG0sL2v1bMPXi2AwRHahTtxbW7OyG+g3DRDTntTa0Azpz+1GjbobaikZBGDgqDsnD4qQdF0GxGQS02U0Tq0SRh+bTfT3Q4PJwq49KvV8roKlw4sDOHyutNUfWGzgyHikSi4/Tennx9CxT29me0PXZ/p64jIH2RELzz9IH4KSntiitAhpWJwTJ6THSXHMUAkqzMq2bXQUamVfR+Z1UOmFddndERfOSQ4SeLtugD8ARj32ptD5zhWsueVistLoZtF6mD8DqQkBFi94gOhwrt3XFpVGhopsW2p6tlxy0A7hr6xGM6bdRWeV8sgbNzH2GNDXCLWVc3nLNueo77RIuWHs/Ii7x7YOJbA00ZZo8m7JZyZkmlY1Prrk+aTHSZmbDNTc3B4Wn3YvNcOdH177LtZi88C5p7kd3+kjP2BJoSpvK3nEMgx9WnTYVhOS0GKRKis0oKSk3jlauLm3KXQDMPEdhpLRlT0FVvn7Kli2BzqGZOfUrpWlTtFEyYEQc+o+Il2ZkippbOqv6tCkzYLp7D50zTids3Xnvle42Ie052wFNxw33bb8Wvx5UVwSGrDNodAIeHx0vzc9Mrrmls7JRVir/BBE6hvmj7Ed8frlhuyUH1Y6YMDgDmz8+KO0XX/VFFJvRN02ea67kXDmWz9mDBS/tBkXQyb5oQ+X519rggZ43yH61W++z1Qz96eofjYMtVR7Skzru/AegrNgMI21qTg6KCtXU2Itt0RCL1nX2+Si7CvptAzTFKvTvtA77swrc+uV6+hDFM1PUnEzXnLtpU56OteL50PBgTJiThI7dGotq0uvt2AboNW8dwItDtyn7s0tHp/VNj5UWz2ykTVHUnETXXFXaOnS9Ds/OSfL5kNHK/bYF0PTntkvsatAHoeyLcgD7DZOXNlVW5sAb07KwcJp3oubM6nflX+rinYyuiIgMMfuIT9xnC6C3f3kYw3ttQMk5uQdchoYFo98weWlTtPO5ZEYWFs/IVvqdcM31kZi6pB1utkEOYdVfkc8DTUamdKLFM7wfTVZVHHLN9R8Zh5AQOadN0TiXzc6R/sOtPG4KQnr9w/sR1+IyBPj6Lko1fxN8HmjyaNCBPRvXyXPVhVNsRpq8tCmjotEc8WlTVtcAV11XF5MX3I3Y5pdZfdRn7vd5oH//7RwGdfkEB3KOSxOt4oAeqa65uXtR5GbdDBHC1IuqjZeX3oNmSY2k7XyK6LftlhxUt7hH6w9QkOf9wy5pzUyuOV3SpswCc1mjcMxYcS+aJDYw+4jP3ufzMzSd2vpg3Gph6fjOLBEcEmhU2qR45mBJB8GTa47WzCpn5iuuicCEuW3QvG0jn4XUSsd8HuhjRwvR6daVVsZk+V769hkwIl5aRSP60F3wUqbHFY0sD7TKA7SkWvTJA2iSYP+ZuWJoPg90/tFC3N9kldc2VMLqBCM5XZ5rjvzMy2ZlY9Er2Uq9GeSao02TxDsv9/R34VPP+zzQx/OK0PX2d41Dbbxx0Q4gleiSddwwBRlRsJHKeBQa62vvd0JCq4YI0OwwT58H+rfjxXis3YfCk18N1xxVNBpj74pGVn/ktAP40pJ2WnwAVjd2nweaYhnSenyB3duPWrWdy/uVVDSSnDZVVQDK2H5x4d3afADaEmhKz39x2DasffvfQoCmP7cUz5w6Xk5JW4pnpsB8b1U0MitK/QahmLXqPjTVwDXnasw+P0NT51ct2o/p475BeZlnAe4E8/m0qThpB8EbFY1m7VEWz0z6XXVtXTwzO0nrmdk2Xg7q6IG9x5Hc4SOPP6TIz0zxzJSFIeOitClKalWRaVIxPvoRL1zXGU2bUWyGjFGrfYctZmjK8n7qb5/j642/uqUWfQDSERCyio1TdvbyV/cYIaAqcgArRCLX3HPz2iC+VbRbutnxIVsATcL+/P1J9ExaAyp/ZfVKHZuIPuny0qZkVjRypkV4nWC8uuo+JN4RrZ1rzvZr6IoBPP/kFqz7+w+gGdvMRZsmRtrUGHkVjVSnTZEuVMv55WX3aOua0wbo73bnY/ijX4K2w2u6aL1YkdAqa9PEF9KmGl5RBxNfb4sWmsRm1GTnqv9vmyVHRcepBNbciTtdejwo0Ii2s2WdNuXqIHirBvHk/sh6tTDvvU5+OTPbystR2cgEz4zxO/D+0n9Vu56WnTZFfXN1ELwngFp59urGkXjm1da4vY0eUXNWxl75XtvN0NR5CvqfkJKBjPWHLho3pU0NGBUnLQTUzEHw7hrH7HO0pJq/9n4j08SOaVNmx2nmPlsCbUB98pxxDh+dDkvb45c2CEWnR65H1943mRm3x/dYPQje4xc6aYBmZlozx7WwzwHz3tKC2rUt0NR5cnacLDhrbLjUqRuCiMha0jYPrB4E7w0j0pr5lTfbo1nS5X4/M9t2De0NMKy06clB8FbeU9O95M2Y/lZ7v/4ArE4jW8/QNRndG//v6UHwIvpEfuYJ89r4rWvOlYYMtEnCRB0Eb/J1Tm+jHcD5azvzzOxEIQbaBGEiD4I38Tqnt1BsBkXNNWutV9qUJ5pUfZaBNqGm6IPgTbzyoluMikZrOhneDN3SptzRw9kzDLQLNVWcNlVddyie+YVFdyPmdvtWNBIJLa+h3VTTWwfBW+kOZZpMWdzO2AH0h3hmK9qwl8OkWt4+CN5kN4xTW2e+00H7tCmzepi5j5cc1ajk7YPgzRiGsrOpboYuFY3MjFnEPQx0FRVlHQTvynj0AfgGVTTSPKFVBMDs5XCiosyD4F0Z8nxFozZIvNN/0qZEgs0z9B9q+kLaFNWam/deRyS08q+0KQZaoAKUzvX+su8xZfh2ga1ab4qqgE6ltCmNCidaV8HzJ/x+hqbY6lF9NuDbjCOeq+lmC1SfefL8u/gD0E39Kj/m90AfPXwG6d0/xw/7TwiQ03oTVDl/zuqO/AFoXbpqn/B7oOmEAEq83fNtniBJzTdDZ5o8OzvJ79OmzCtW851+D7Sj3IHp43dg5YJ9Nasl8A5yzS34qLOxnc07gOKE9XugScrfThTjudQMozKTO4VsrJrDqGj0WlvEt+S0Kava1XQ/A/2HQpSjOG/yTsPj4c1adLQDOHVpO9waH8VpUzXR6cb/M9CVRKPjIqgmHVU7LcgrNHIWRV1UXiHpvquN7Wy7HTcsSgMZ7TDQ1ai8d9cxrFzwHb744GePlyC0Pr45toFRLDKpw1UIj7DX2dkyIBT5DgbahZo/7j+BaaO/Qc7OPFDhcrNLEYI4OCQIl0bVNiqednn0RmlnuIiEw45tMdA1WI2KrFN96t1f5+LA3gIc+ukU8n49g5MFxThbVGpATlvWEZG10SA6DFdeWxfX31oPcS2iEX9HNMLCg+3IhW37zEBbMB0dj1FcXIbSc+XGUoRcfrTMDgwIQGBQAKimHrnj6B+74iwIK/BWBlqgmNyUegUYaPU24B4IVICBFigmN6VeAQZavQ24BwIVYKAFislNqVeAgVZvA+6BQAUYaIFiclPqFWCg1duAeyBQAQZaoJjclHoFGGj1NuAeCFSAgRYoJjelXgEGWr0NuAcCFWCgBYrJTalXgIFWbwPugUAFGGiBYnJT6hVgoNXbgHsgUAEGWqCY3JR6BRho9TbgHghUgIEWKCY3pV4BBlq9DbgHAhVgoAWKyU2pV4CBVm8D7oFABRhogWJyU+oVYKDV24B7IFABBlqgmNyUegUYaPU24B4IVICBFigmN6VeAQZavQ24BwIVYKAFislNqVeAgVZvA+6BQAUYaIFiclPqFWCg1duAeyBQAQZaoJjclHoFGGj1NuAeCFSAgRYoJjelXgEGWr0NuAcCFWCgBYrJTalXgIFWbwPugUAFGGiBYnJT6hVgoNXbgHsgUIH/AVaCR2ESIJ+oAAAAAElFTkSuQmCC"
   },
-  "description": "Send GA4 / Data Client events from server-side GTM to your first-party Hardal /collect endpoint with ecommerce auto-mapping, consent-based anonymous measurement and identify.",
+  "description": "Send GA4 events, items and leads to Hardal with consent controls and optional user identification.",
   "containerContexts": [
     "SERVER"
   ]
@@ -38,7 +38,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "trackingDomain",
     "displayName": "Tracking domain",
     "simpleValueType": true,
-    "help": "Your first-party Hardal tracking domain, for example https://analytics.example.com. Requests go to <domain>/collect/.",
+    "help": "Your Hardal tracking domain, such as https://t.example.com.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
@@ -46,9 +46,9 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "REGEX",
         "args": [
-          "^(https://[^\\s/]+(/.*)?|\\{\\{.+\\}\\})$"
+          "^(https://[^\\s/?#@]+/?|\\{\\{.+\\}\\})$"
         ],
-        "errorMessage": "Enter an https:// URL, for example https://analytics.example.com"
+        "errorMessage": "Enter an HTTPS domain without a path or query."
       }
     ],
     "alwaysInSummary": true
@@ -58,14 +58,16 @@ ___TEMPLATE_PARAMETERS___
     "name": "tenantId",
     "displayName": "Tenant ID",
     "simpleValueType": true,
-    "help": "From Hardal Setup. /collect needs no token.",
+    "help": "From Hardal Setup.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
       },
       {
         "type": "REGEX",
-        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "args": [
+          "^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"
+        ],
         "errorMessage": "Enter the Tenant ID UUID from Hardal Setup."
       }
     ],
@@ -76,232 +78,20 @@ ___TEMPLATE_PARAMETERS___
     "name": "sourceId",
     "displayName": "Source ID",
     "simpleValueType": true,
-    "help": "The Signal (source) ID (UUID) from Hardal Setup.",
+    "help": "The Signal ID from Hardal Setup.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
       },
       {
         "type": "REGEX",
-        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "args": [
+          "^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"
+        ],
         "errorMessage": "Enter the Source ID UUID from Hardal Setup."
       }
     ],
     "alwaysInSummary": true
-  },
-  {
-    "type": "RADIO",
-    "name": "eventNameMode",
-    "displayName": "Event name",
-    "help": "Don’t send the same event through both web and server GTM. Hardal counts it twice.",
-    "simpleValueType": true,
-    "defaultValue": "inherit",
-    "radioItems": [
-      {
-        "value": "inherit",
-        "displayValue": "Inherit from client",
-        "subParams": [
-          {
-            "type": "SIMPLE_TABLE",
-            "name": "eventNameMap",
-            "displayName": "Event name map",
-            "newRowButtonText": "Add mapping",
-            "simpleTableColumns": [
-              {
-                "defaultValue": "",
-                "displayName": "Incoming name",
-                "name": "from",
-                "type": "TEXT",
-                "isUnique": true
-              },
-              {
-                "defaultValue": "",
-                "displayName": "Hardal name",
-                "name": "to",
-                "type": "TEXT"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "value": "override",
-        "displayValue": "Override",
-        "subParams": [
-          {
-            "type": "TEXT",
-            "name": "eventNameOverride",
-            "displayName": "Event name",
-            "simpleValueType": true,
-            "help": "",
-            "valueValidators": [
-              {
-                "type": "NON_EMPTY"
-              }
-            ]
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "type": "CHECKBOX",
-    "name": "mapEcommerce",
-    "checkboxText": "Map standard ecommerce data (items, value, currency, transaction_id, lead_id, ...)",
-    "simpleValueType": true,
-    "defaultValue": true
-  },
-  {
-    "type": "SIMPLE_TABLE",
-    "name": "customParameters",
-    "displayName": "Custom parameters",
-    "newRowButtonText": "Add parameter",
-    "simpleTableColumns": [
-      {
-        "defaultValue": "",
-        "displayName": "Key",
-        "name": "key",
-        "type": "TEXT",
-        "isUnique": true
-      },
-      {
-        "defaultValue": "",
-        "displayName": "Value",
-        "name": "value",
-        "type": "TEXT"
-      }
-    ]
-  },
-  {
-    "type": "SIMPLE_TABLE",
-    "name": "excludeParameters",
-    "displayName": "Exclude parameters",
-    "newRowButtonText": "Add key",
-    "simpleTableColumns": [
-      {
-        "defaultValue": "",
-        "displayName": "Key",
-        "name": "key",
-        "type": "TEXT",
-        "isUnique": true
-      }
-    ]
-  },
-  {
-    "type": "CHECKBOX",
-    "name": "sendAllEventData",
-    "checkboxText": "Send all event data",
-    "simpleValueType": true,
-    "defaultValue": false,
-    "help": "Only applies with granted consent. Review event data for personal information before enabling."
-  },
-  {
-    "type": "CHECKBOX",
-    "name": "identifyMode",
-    "checkboxText": "Identify mode (send type identify; only when consent is granted)",
-    "simpleValueType": true,
-    "defaultValue": false,
-    "subParams": [
-      {
-        "type": "TEXT",
-        "name": "userId",
-        "displayName": "User ID",
-        "simpleValueType": true,
-        "help": "Leave empty to use the event data user_id.",
-        "enablingConditions": [
-          {
-            "paramName": "identifyMode",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "userTraits",
-        "displayName": "User traits (override user_data)",
-        "newRowButtonText": "Add trait",
-        "enablingConditions": [
-          {
-            "paramName": "identifyMode",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ],
-        "simpleTableColumns": [
-          {
-            "defaultValue": "email",
-            "displayName": "Trait",
-            "name": "trait",
-            "type": "SELECT",
-            "isUnique": true,
-            "selectItems": [
-              {
-                "value": "email",
-                "displayValue": "email"
-              },
-              {
-                "value": "phone",
-                "displayValue": "phone"
-              },
-              {
-                "value": "firstName",
-                "displayValue": "firstName"
-              },
-              {
-                "value": "lastName",
-                "displayValue": "lastName"
-              },
-              {
-                "value": "birthday",
-                "displayValue": "birthday"
-              },
-              {
-                "value": "gender",
-                "displayValue": "gender"
-              },
-              {
-                "value": "city",
-                "displayValue": "city"
-              },
-              {
-                "value": "state",
-                "displayValue": "state"
-              },
-              {
-                "value": "zip",
-                "displayValue": "zip"
-              },
-              {
-                "value": "country",
-                "displayValue": "country"
-              }
-            ]
-          },
-          {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
-          }
-        ]
-      },
-      {
-        "type": "CHECKBOX",
-        "name": "hashIdentifiers",
-        "checkboxText": "SHA-256 hash email and phone before sending",
-        "simpleValueType": true,
-        "defaultValue": false,
-        "help": "Leave off (recommended): Hardal automatically formats and SHA-256 hashes email and phone for each destination (Meta, TikTok, Google). Turn on to hash them here (trimmed, lowercased) so raw email and phone never leave your server container; this may reduce ad platform match rates.",
-        "enablingConditions": [
-          {
-            "paramName": "identifyMode",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      }
-    ]
   },
   {
     "type": "SELECT",
@@ -310,12 +100,24 @@ ___TEMPLATE_PARAMETERS___
     "simpleValueType": true,
     "defaultValue": "unknown",
     "selectItems": [
-      {"value": "unknown", "displayValue": "Not set (unknown)"},
-      {"value": "granted", "displayValue": "granted"},
-      {"value": "denied", "displayValue": "denied"},
-      {"value": "variable", "displayValue": "From variable"}
+      {
+        "value": "unknown",
+        "displayValue": "Not set (unknown)"
+      },
+      {
+        "value": "granted",
+        "displayValue": "granted"
+      },
+      {
+        "value": "denied",
+        "displayValue": "denied"
+      },
+      {
+        "value": "variable",
+        "displayValue": "From variable"
+      }
     ],
-    "help": "Only this setting grants or denies consent. The tag ignores GA4 signals (x-ga-gcs / consent_state) because Google can report unset consent as granted."
+    "help": "Only this setting determines consent."
   },
   {
     "type": "TEXT",
@@ -329,32 +131,15 @@ ___TEMPLATE_PARAMETERS___
         "type": "EQUALS"
       }
     ],
-    "help": "Map a variable or event data field with the visitor’s actual choice (granted, denied, true or false). Other values count as unknown."
-  },
-  {
-    "type": "RADIO",
-    "name": "consentHandling",
-    "displayName": "Consent handling",
-    "simpleValueType": true,
-    "defaultValue": "always",
-    "radioItems": [
-      {
-        "value": "always",
-        "displayValue": "Send always (anonymous unless consent is granted)",
-        "help": "Denied and unknown consent omit user ID, client IP and session ID."
-      },
-      {
-        "value": "required",
-        "displayValue": "Only when granted (skip otherwise)"
-      }
-    ]
+    "help": "Use the visitor's choice of granted, denied, true or false."
   },
   {
     "type": "CHECKBOX",
-    "name": "forwardIp",
-    "checkboxText": "Forward client IP (X-Forwarded-For, only when consent is granted)",
+    "name": "identifyLoggedInUsers",
+    "checkboxText": "Identify logged-in users",
     "simpleValueType": true,
-    "defaultValue": true
+    "defaultValue": false,
+    "help": "Sent on login and sign_up, alongside the event."
   },
   {
     "type": "GROUP",
@@ -363,18 +148,87 @@ ___TEMPLATE_PARAMETERS___
     "groupStyle": "ZIPPY_CLOSED",
     "subParams": [
       {
-        "type": "CHECKBOX",
-        "name": "optimistic",
-        "checkboxText": "Optimistic (call success without waiting for the response)",
+        "type": "SIMPLE_TABLE",
+        "name": "eventNameMap",
+        "displayName": "Event name map",
+        "newRowButtonText": "Add mapping",
+        "simpleTableColumns": [
+          {
+            "defaultValue": "",
+            "displayName": "Incoming name",
+            "name": "from",
+            "type": "TEXT",
+            "isUnique": true
+          },
+          {
+            "defaultValue": "",
+            "displayName": "Hardal name",
+            "name": "to",
+            "type": "TEXT"
+          }
+        ],
+        "help": "Same as web's Override, for all events."
+      },
+      {
+        "type": "SIMPLE_TABLE",
+        "name": "customParameters",
+        "displayName": "Custom parameters",
+        "newRowButtonText": "Add parameter",
+        "simpleTableColumns": [
+          {
+            "defaultValue": "",
+            "displayName": "Key",
+            "name": "key",
+            "type": "TEXT",
+            "isUnique": true
+          },
+          {
+            "defaultValue": "",
+            "displayName": "Value",
+            "name": "value",
+            "type": "TEXT"
+          }
+        ],
+        "help": "Same as web's Event parameters."
+      },
+      {
+        "type": "RADIO",
+        "name": "consentHandling",
+        "displayName": "Consent handling",
         "simpleValueType": true,
-        "defaultValue": false
+        "defaultValue": "always",
+        "radioItems": [
+          {
+            "value": "always",
+            "displayValue": "Send always",
+            "help": "Events stay anonymous unless consent is granted."
+          },
+          {
+            "value": "required",
+            "displayValue": "Only when granted"
+          }
+        ]
+      },
+      {
+        "type": "CHECKBOX",
+        "name": "hashIdentifiers",
+        "checkboxText": "Hash email and phone (SHA-256)",
+        "simpleValueType": true,
+        "defaultValue": false,
+        "help": "Applies to identify requests only.",
+        "enablingConditions": [
+          {
+            "paramName": "identifyLoggedInUsers",
+            "paramValue": true,
+            "type": "EQUALS"
+          }
+        ]
       },
       {
         "type": "TEXT",
         "name": "timeout",
         "displayName": "Timeout (ms)",
         "simpleValueType": true,
-        "help": "Default 3000 ms, shorter than the 15000 ms sendHttpRequest default.",
         "defaultValue": "3000",
         "valueValidators": [
           {
@@ -383,21 +237,18 @@ ___TEMPLATE_PARAMETERS___
         ]
       },
       {
-        "type": "TEXT",
-        "name": "collectPath",
-        "displayName": "Collect path",
+        "type": "CHECKBOX",
+        "name": "debug",
+        "checkboxText": "Debug logging (Server Preview only)",
         "simpleValueType": true,
-        "help": "Only change for non-standard setups.",
-        "defaultValue": "/collect/"
+        "defaultValue": false
       }
     ]
   },
   {
-    "type": "CHECKBOX",
-    "name": "debug",
-    "checkboxText": "Debug logging (Server Preview only)",
-    "simpleValueType": true,
-    "defaultValue": false
+    "type": "LABEL",
+    "name": "duplicateNote",
+    "displayName": "Don't send the same event through both web and server GTM. Hardal counts it twice."
   }
 ]
 
@@ -421,8 +272,7 @@ const makeNumber = require('makeNumber');
 const makeInteger = require('makeInteger');
 const makeString = require('makeString');
 
-const DEDUP_KEYS = ['transaction_id', 'lead_id', 'event_id'];
-const EVENT_KEYS = ['value', 'currency', 'tax', 'shipping', 'coupon',
+const EVENT_KEYS = ['transaction_id', 'lead_id', 'event_id', 'value', 'currency', 'tax', 'shipping', 'coupon',
   'item_list_id', 'item_list_name', 'search_term', 'shipping_tier', 'payment_type',
   'promotion_id', 'promotion_name', 'creative_name', 'creative_slot', 'lead_source',
   'method', 'content_type', 'item_id', 'list_name', 'list_id', 'plan', 'trial_days'];
@@ -431,10 +281,6 @@ const ITEM_STRING = ['item_id', 'item_name', 'item_brand', 'item_category', 'ite
   'coupon'];
 const ITEM_NUMBER = ['price', 'discount', 'index'];
 const ITEM_REQUIRED = ['item_id', 'item_name', 'item_brand', 'item_category', 'price'];
-// Event data keys never copied by "Send all event data" (identity, network or GA4 internals).
-const INTERNAL_KEYS = ['event_name', 'client_id', 'user_id', 'user_data', 'ip_override',
-  'user_agent', 'consent_state', 'page_location', 'page_referrer', 'page_title', 'items',
-  'ga_session_id', 'ga_session_number', 'screen_resolution', 'language'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -508,12 +354,14 @@ function anonymousExtra(key, value) {
 function normaliseItem(raw, ctx, granted) {
   if (getType(raw) !== 'object') return undefined;
   const out = {};
-  Object.keys(raw).forEach(function (k) {
-    if (ITEM_STRING.indexOf(k) === -1 && ITEM_NUMBER.indexOf(k) === -1 && k !== 'quantity' &&
-        isSet(raw[k]) && (granted || anonymousExtra(k, raw[k]))) {
-      out[k] = raw[k];
-    }
-  });
+  if (granted) {
+    Object.keys(raw).forEach(function (k) {
+      if (ITEM_STRING.indexOf(k) === -1 && ITEM_NUMBER.indexOf(k) === -1 && k !== 'quantity' &&
+          isSet(raw[k])) {
+        out[k] = raw[k];
+      }
+    });
+  }
   ITEM_STRING.forEach(function (k) {
     if (isSet(raw[k])) out[k] = makeString(raw[k]);
   });
@@ -548,31 +396,33 @@ function hasMp1Keys() {
 
 function buildData(name, granted) {
   const d = {};
-  if (granted && data.sendAllEventData === true) {
-    Object.keys(ev).forEach(function (k) {
-      if (k.indexOf('x-') !== 0 && INTERNAL_KEYS.indexOf(k) === -1 && isSet(ev[k])) d[k] = ev[k];
-    });
-  }
-  DEDUP_KEYS.forEach(function (k) {
-    if (isSet(ev[k])) d[k] = ev[k];
-  });
   if (name === 'scroll_depth') d.percent = ev.percent || ev.percent_scrolled;
   if (name === 'outbound_click') d.linkUrl = ev.linkUrl || ev.link_url;
-  if (data.mapEcommerce !== false) {
-    EVENT_KEYS.forEach(function (k) {
-      if (isSet(ev[k])) d[k] = ev[k];
+  EVENT_KEYS.forEach(function (k) {
+    if (isSet(ev[k])) d[k] = ev[k];
+  });
+  // GA4-shaped items only. x-ga-mp1-* (Data Client UA copy) is never parsed.
+  if (getType(ev.items) === 'array') {
+    const items = [];
+    ev.items.forEach(function (raw) {
+      const it = normaliseItem(raw, ev, granted);
+      if (it) items.push(it);
     });
-    // GA4-shaped items only. x-ga-mp1-* (Data Client UA copy) is never parsed in v1.
-    if (getType(ev.items) === 'array') {
-      const items = [];
-      ev.items.forEach(function (raw) {
-        const it = normaliseItem(raw, ev, granted);
-        if (it) items.push(it);
+    d.items = items;
+  } else if (hasMp1Keys()) {
+    debug('only x-ga-mp1-* ecommerce keys found; items omitted (send GA4-shaped items)');
+  }
+  const leads = ev.leads === undefined && getType(ev.ecommerce) === 'object' ? ev.ecommerce.leads : ev.leads;
+  if (getType(leads) === 'array') {
+    d.leads = [];
+    leads.forEach(function (lead) {
+      if (getType(lead) !== 'object') return;
+      const out = {};
+      Object.keys(lead).forEach(function (key) {
+        if (granted || anonymousExtra(key, lead[key])) out[key] = lead[key];
       });
-      d.items = items;
-    } else if (hasMp1Keys()) {
-      debug('only x-ga-mp1-* ecommerce keys found; items omitted (send GA4-shaped items)');
-    }
+      d.leads.push(out);
+    });
   }
   (data.customParameters || []).forEach(function (row) {
     if (isSet(row.key) && (granted || anonymousExtra(row.key, row.value))) d[row.key] = row.value;
@@ -605,9 +455,11 @@ function buildData(name, granted) {
       }
     }
   });
-  (data.excludeParameters || []).forEach(function (row) {
-    if (isSet(row.key)) Object.delete(d, row.key);
-  });
+  if (getType(d.items) === 'array' && d.items.length &&
+      getType(d.leads) === 'array' && d.leads.length) {
+    debug('items and leads cannot be sent together');
+    return undefined;
+  }
   if (name === 'scroll_depth') {
     d.percent = toNumber(d.percent);
     if ([25, 50, 75, 90, 100].indexOf(d.percent) === -1) return undefined;
@@ -616,7 +468,6 @@ function buildData(name, granted) {
     d.linkDomain = hostOf(d.linkUrl);
     if (!d.linkDomain || !hostOf(ev.page_location)) return undefined;
   }
-  if (name === 'generate_lead' && !isSet(d.lead_id)) return undefined;
   return d;
 }
 
@@ -638,9 +489,6 @@ function buildTraits() {
     ['state', addr.region], ['zip', addr.postal_code], ['country', addr.country]];
   map.forEach(function (pair) {
     if (isSet(pair[1])) t[pair[0]] = makeString(pair[1]);
-  });
-  (data.userTraits || []).forEach(function (row) {
-    if (isSet(row.trait) && isSet(row.value)) t[row.trait] = makeString(row.value);
   });
   // Off by default: Hardal normalises and hashes email/phone per destination. Opt-in pre-hashing here.
   if (data.hashIdentifiers === true) {
@@ -686,42 +534,24 @@ function run() {
 
   const incoming = ev.event_name;
   let name = incoming;
-  if (data.eventNameMode === 'override') {
-    name = data.eventNameOverride;
-  } else {
-    (data.eventNameMap || []).forEach(function (row) {
-      if (isSet(row.from) && row.from === incoming && isSet(row.to)) name = row.to;
-    });
+  (data.eventNameMap || []).forEach(function (row) {
+    if (isSet(row.from) && row.from === incoming && isSet(row.to)) name = row.to;
+  });
+  if (!isSet(name)) {
+    debug('no event name');
+    return data.gtmOnFailure();
   }
-  let type = name === 'page_view' ? 'page_view' : 'event';
-  let payloadData;
-  let userId;
-
-  if (data.identifyMode === true) {
-    if (!granted) {
-      debug('identify skipped: consent not granted');
-      return data.gtmOnSuccess();
-    }
-    userId = isSet(data.userId) ? data.userId : ev.user_id;
-    if (!isSet(userId)) {
-      debug('identify skipped: no User ID');
-      return data.gtmOnSuccess();
-    }
-    type = 'identify';
-    name = 'identify';
-    payloadData = buildTraits();
-  } else {
-    if (!isSet(name)) {
-      debug('no event name');
-      return data.gtmOnFailure();
-    }
-    payloadData = buildData(name, granted);
-    if (!payloadData) {
-      debug('missing or invalid standard event fields');
-      return data.gtmOnFailure();
-    }
-    if (granted && isSet(ev.user_id)) userId = ev.user_id;
+  if (incoming === 'refund' || name === 'refund') {
+    debug('skipped: refund');
+    return data.gtmOnSuccess();
   }
+  const payloadData = buildData(name, granted);
+  if (!payloadData) {
+    debug('missing or invalid standard event fields');
+    return data.gtmOnFailure();
+  }
+  const identify = data.identifyLoggedInUsers === true && granted &&
+    isSet(ev.user_id) && (name === 'login' || name === 'sign_up');
 
   const payload = {
     sourceId: makeString(data.sourceId),
@@ -733,14 +563,7 @@ function run() {
   if (isSet(ev.page_title)) payload.title = makeString(ev.page_title);
   const host = hostOf(ev.page_location);
   if (host) payload.hostname = host;
-  if (granted && isSet(userId)) payload.userId = makeString(userId);
-
-  const body = {
-    tenantId: makeString(data.tenantId),
-    type: type,
-    eventName: makeString(name),
-    payload: payload
-  };
+  if (granted && isSet(ev.user_id)) payload.userId = makeString(ev.user_id);
 
   // Hardal skips requests with a missing or bot User-Agent.
   const headers = {'Content-Type': 'application/json'};
@@ -748,41 +571,64 @@ function run() {
   const ua = ev.user_agent || getRequestHeader('user-agent');
   if (isSet(ua)) headers['User-Agent'] = makeString(ua);
   // Hardal derives visitorId from sourceId + X-Forwarded-For + User-Agent, only when granted.
-  if (granted && data.forwardIp !== false) {
+  if (granted) {
     const ip = ev.ip_override || getRemoteAddress();
     if (isSet(ip)) headers['X-Forwarded-For'] = makeString(ip);
   }
   const sid = granted ? sessionUuid() : undefined;
   if (sid) headers['x-hrd-session-id'] = sid;
 
-  const path = isSet(data.collectPath) ? makeString(data.collectPath) : '/collect/';
-  const url = stripSlash(data.trackingDomain) + (path.indexOf('/') === 0 ? path : '/' + path);
+  const domain = stripSlash(data.trackingDomain);
+  const destination = parseUrl(domain);
+  if (!destination || !destination.host || domain.toLowerCase() !== 'https://' + destination.host) {
+    debug('invalid tracking domain');
+    return data.gtmOnFailure();
+  }
+  const url = domain + '/collect/';
   const timeout = isSet(data.timeout) ? makeInteger(data.timeout) : 3000;
-  const optimistic = data.optimistic === true;
+  const options = {method: 'POST', headers: headers, timeout: timeout > 0 ? timeout : 3000};
+  let pending = identify ? 2 : 1;
+  let failed = false;
+
+  function finish(ok) {
+    if (!ok) failed = true;
+    pending--;
+    if (pending === 0) {
+      if (failed) data.gtmOnFailure();
+      else data.gtmOnSuccess();
+    }
+  }
 
   if (data.debug === true) {
     const cv = getContainerVersion();
     debug('request (container ' + (cv ? cv.containerId : '') + ')');
   }
 
-  sendHttpRequest(url, {method: 'POST', headers: headers, timeout: timeout > 0 ? timeout : 3000},
-    JSON.stringify(body)).then(function (res) {
+  function send(type, eventName, eventPayload) {
+    const body = {
+      tenantId: makeString(data.tenantId),
+      type: type,
+      eventName: eventName,
+      payload: eventPayload
+    };
+    sendHttpRequest(url, options, JSON.stringify(body)).then(function (res) {
       const parsed = res && isSet(res.body) ? JSON.parse(res.body) : undefined;
       const skipped = !!(parsed && parsed.data && parsed.data.skipped === true);
-      const ok = res && res.statusCode >= 200 && res.statusCode < 300 && !skipped;
-      debug('response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped: ' + parsed.data.reason : ''));
-      if (!optimistic) {
-        if (ok) {
-          data.gtmOnSuccess();
-        } else {
-          data.gtmOnFailure();
-        }
-      }
+      debug(type + ' response ' + (res ? res.statusCode : 'none') + (skipped ? ' skipped: ' + parsed.data.reason : ''));
+      finish(res && res.statusCode >= 200 && res.statusCode < 300 && !skipped);
     }, function () {
-      debug('request failed (network error or timeout)');
-      if (!optimistic) data.gtmOnFailure();
+      debug(type + ' request failed (network error or timeout)');
+      finish(false);
     });
-  if (optimistic) data.gtmOnSuccess();
+  }
+
+  send(name === 'page_view' ? 'page_view' : 'event', makeString(name), payload);
+  if (identify) {
+    const profile = {};
+    Object.keys(payload).forEach(function (key) { profile[key] = payload[key]; });
+    profile.data = buildTraits();
+    send('identify', 'identify', profile);
+  }
 }
 
 run();
@@ -969,11 +815,11 @@ scenarios:
       user_id: 'private', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999'};
     runCode(base);
     runCode(withData({consentHandling: 'required'}));
-    runCode(withData({identifyMode: true}));
+    runCode(withData({identifyLoggedInUsers: true}));
     ['unknown', '', 'invalid'].forEach(function (status) {
       runCode(withData({consentStatus: status, consentVariable: 'granted'}));
     });
-    assertThat(requests.length).isEqualTo(4);
+    assertThat(requests.length).isEqualTo(5);
     requests.forEach(function (r) {
       assertThat(r.opts.headers['x-hrd-consent']).isUndefined();
       assertThat(r.opts.headers['X-Forwarded-For']).isUndefined();
@@ -1037,7 +883,7 @@ scenarios:
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('198.51.100.7');
     assertThat(requests[1].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
     assertThat(requests[1].opts.headers['User-Agent']).isEqualTo('UA-from-request');
-- name: S-4c Denied filters send-all, custom parameters and item extras
+- name: S-4c Denied ignores legacy send-all and filters custom parameters and item extras
   code: |-
     ev = {event_name: 'purchase',
       email: 'private', sha256_phone_number: 'hash', ip_address: 'private', extra: 'unused',
@@ -1047,20 +893,22 @@ scenarios:
       {key: 'email_address', value: 'private'}, {key: 'user_data', value: 'private'},
       {key: 'ipOverride', value: 'private'}, {key: 'X-Forwarded-For', value: 'private'}, {key: 'contacts', value: ['private']},
       {key: 'channel', value: 'web'}]}));
-    assertThat(requests[0].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1, color: 'blue'}], channel: 'web'});
-- name: S-4d Unknown stays anonymous and is skipped in required and identify modes
+    assertThat(requests[0].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1}], channel: 'web'});
+- name: S-4d Unknown sends only anonymous events unless consent is required
   code: |-
     ev = {event_name: 'login', user_id: 'private', client_id: '123', ga_session_id: '456', email: 'private'};
     runCode(withData({sendAllEventData: true}));
     runCode(withData({consentHandling: 'required'}));
-    runCode(withData({identifyMode: true}));
-    assertThat(requests.length).isEqualTo(1);
+    runCode(withData({identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(2)
+    assertThat(requests[1]).isEqualTo(requests[0])
+    assertThat(requests[0].body.type).isEqualTo('event');
     assertThat(requests[0].opts.headers['x-hrd-consent']).isUndefined();
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isUndefined();
     assertThat(requests[0].opts.headers['x-hrd-session-id']).isUndefined();
     assertThat(requests[0].body.payload.userId).isUndefined();
     assertThat(requests[0].body.payload.data).isEqualTo({});
-- name: S-4e Denied and unknown filter personal fields from custom parameters and item extras
+- name: S-4e Denied and unknown filter custom parameters and drop all item extras
   code: |-
     const item = {item_id: 'A', color: 'blue'};
     const params = [{key: 'campaign_name', value: 'sale'}];
@@ -1071,8 +919,42 @@ scenarios:
     ['denied', 'unknown'].forEach(function (state, i) {
       ev = {event_name: 'purchase', items: [item]};
       runCode(withData({consentStatus: state, customParameters: params}));
-      assertThat(requests[i].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1, color: 'blue'}], campaign_name: 'sale'});
+      assertThat(requests[i].body.payload.data).isEqualTo({items: [{item_id: 'A', quantity: 1}], campaign_name: 'sale'});
     });
+- name: S-4f Anonymous leads exclude identifiers and nested extras
+  code: |-
+    const lead = {lead_id: 'L', category: 'demo', email: 'private', user_id: 'private', details: {phone: 'private'}};
+    ev = {event_name: 'generate_lead', leads: [lead]};
+    runCode(base);
+    runCode(withData({consentStatus: 'denied'}));
+    runCode(withData({consentStatus: 'granted'}));
+    assertThat(requests[0].body.payload.data.leads).isEqualTo([{lead_id: 'L', category: 'demo'}]);
+    assertThat(requests[1].body.payload.data.leads).isEqualTo(requests[0].body.payload.data.leads);
+    assertThat(requests[2].body.payload.data.leads).isEqualTo([lead]);
+- name: S-4g Granted preserves unknown item fields
+  code: |-
+    const item = {item_id: 'A', quantity: 2, color: 'blue', details: {size: 'M'}};
+    ev = {event_name: 'purchase', items: [item]};
+    runCode(withData({consentStatus: 'granted'}));
+    assertThat(requests[0].body.payload.data.items).isEqualTo([item]);
+- name: S-4h Ecommerce leads follow consent
+  code: |-
+    const lead = {lead_id: 'L', category: 'demo', email: 'private', details: {phone: 'private'}};
+    ev = {event_name: 'generate_lead', ecommerce: {leads: [lead]}};
+    runCode(base);
+    runCode(withData({consentStatus: 'denied'}));
+    runCode(withData({consentStatus: 'granted'}));
+    assertThat(requests[0].body.payload.data).isEqualTo({leads: [{lead_id: 'L', category: 'demo'}]});
+    assertThat(requests[1].body.payload.data).isEqualTo(requests[0].body.payload.data);
+    assertThat(requests[2].body.payload.data).isEqualTo({leads: [lead]});
+- name: S-4i Top-level leads take precedence even when empty
+  code: |-
+    ev = {event_name: 'generate_lead', leads: [{lead_id: 'A'}], ecommerce: {leads: [{lead_id: 'B'}]}};
+    runCode(base);
+    ev.leads = [];
+    runCode(base);
+    assertThat(requests[0].body.payload.data.leads).isEqualTo([{lead_id: 'A'}]);
+    assertThat(requests[1].body.payload.data.leads).isEqualTo([]);
 - name: S-5 GA4 items are used even when x-ga-mp1-* keys exist, without duplicates
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, currency: 'try', value: 10,
@@ -1096,11 +978,11 @@ scenarios:
     runCode(base);
     assertThat(requests[0].body.payload.data).isEqualTo({event_id: 'EVT-1', transaction_id: 'T-9', lead_id: 'L-1'});
     assertThat(requests[1].body.payload.data).isEqualTo({transaction_id: 'T-10'});
-- name: S-7b Dedup IDs survive disabled ecommerce mapping
+- name: S-7b Legacy mapping switch cannot disable ecommerce or dedup IDs
   code: |-
     ev = {event_name: 'generate_lead', lead_id: 'L', transaction_id: 'T', event_id: 'E', value: 50};
     runCode(withData({mapEcommerce: false}));
-    assertThat(requests[0].body.payload.data).isEqualTo({lead_id: 'L', transaction_id: 'T', event_id: 'E'});
+    assertThat(requests[0].body.payload.data).isEqualTo({lead_id: 'L', transaction_id: 'T', event_id: 'E', value: 50});
 - name: S-7c Mapped scroll and native scroll use numeric thresholds
   code: |-
     ev = {event_name: 'scroll', percent_scrolled: '90'};
@@ -1112,7 +994,7 @@ scenarios:
 - name: S-7d Outbound links use the destination hostname
   code: |-
     ev = {event_name: 'click', page_location: 'https://shop.example.com/', link_url: 'https://docs.example.com/path'};
-    runCode(withData({eventNameMode: 'override', eventNameOverride: 'outbound_click', mapEcommerce: false}));
+    runCode(withData({eventNameMap: [{from: 'click', to: 'outbound_click'}]}));
     assertThat(requests[0].body.payload.url).isEqualTo(ev.page_location);
     assertThat(requests[0].body.payload.data).isEqualTo({linkUrl: ev.link_url, linkDomain: 'docs.example.com'});
     ev = {event_name: 'outbound_click', page_location: ev.page_location, linkUrl: ev.link_url, linkDomain: 'wrong'};
@@ -1126,10 +1008,78 @@ scenarios:
     runCode(base);
     ev = {event_name: 'outbound_click', page_location: 'https://example.com/', link_url: '/local'};
     runCode(base);
-    ev = {event_name: 'generate_lead'};
+    ev = {};
     runCode(base);
     assertThat(requests.length).isEqualTo(0);
     assertApi('gtmOnFailure').wasCalled();
+- name: S-7f Lead IDs are optional and lead arrays pass through
+  code: |-
+    ev = {event_name: 'generate_lead'};
+    runCode(base);
+    const leads = [{lead_id: 'L1', lead_source: 'web', category: 'demo'}];
+    ev = {event_name: 'form_submit', leads: leads, items: []};
+    runCode(withData({eventNameMap: [{from: 'form_submit', to: 'generate_lead'}]}));
+    assertThat(requests.length).isEqualTo(2);
+    assertThat(requests[0].body.eventName).isEqualTo('generate_lead');
+    assertThat(requests[0].body.payload.data).isEqualTo({});
+    assertThat(requests[1].body.eventName).isEqualTo('generate_lead');
+    assertThat(requests[1].body.payload.data).isEqualTo({items: [], leads: leads});
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-7g Mixed items and leads fail including custom overrides
+  code: |-
+    ev = {event_name: 'purchase', items: [{}], leads: [{}]};
+    runCode(base);
+    ev = {event_name: 'purchase', items: [{}]};
+    runCode(withData({consentStatus: 'granted', customParameters: [{key: 'leads', value: [{}]}]}));
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-7g2 Mixed items and ecommerce leads fail before sending
+  code: |-
+    ev = {event_name: 'purchase', items: [{}], ecommerce: {leads: [{lead_id: 'L'}]}};
+    runCode(base);
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-7h Native refunds skip successfully
+  code: |-
+    ev = {event_name: 'refund'};
+    runCode(base);
+    assertThat(logged('refund')).isTrue();
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-7h2 Refund mapped to another name still skips
+  code: |-
+    ev = {event_name: 'refund'};
+    runCode(withData({eventNameMap: [{from: 'refund', to: 'purchase'}]}));
+    assertThat(logged('skipped: refund')).isTrue();
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-7h3 Another name mapped to refund skips
+  code: |-
+    ev = {event_name: 'return_order'};
+    runCode(withData({eventNameMap: [{from: 'return_order', to: 'refund'}]}));
+    assertThat(logged('skipped: refund')).isTrue();
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-7i Saved fields cannot change delivery or suppress custom parameters
+  code: |-
+    ev = {event_name: 'login', user_id: 'real', method: 'email', extra: 'ignore',
+      items: [{item_id: 'A', customer_id: 'C'}], leads: []};
+    runCode(withData({consentStatus: 'granted', forwardIp: false, collectPath: '/old',
+      identifyMode: true, userId: 'old', sendAllEventData: true, mapEcommerce: false,
+      eventNameMode: 'override', eventNameOverride: 'refund', excludeParameters: [{key: 'method'}],
+      customParameters: [{key: 'method', value: 'sms'}, {key: 'customer_id', value: 'C'}]}));
+    assertThat(requests.length).isEqualTo(1);
+    assertThat(requests[0].url).isEqualTo('https://analytics.example.com/collect/');
+    assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
+    assertThat(requests[0].body.eventName).isEqualTo('login');
+    assertThat(requests[0].body.payload.userId).isEqualTo('real');
+    assertThat(requests[0].body.payload.data).isEqualTo({method: 'sms', customer_id: 'C',
+      items: [{item_id: 'A', quantity: 1, customer_id: 'C'}], leads: []});
 - name: S-8a 202 accepted calls gtmOnSuccess
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
@@ -1158,13 +1108,13 @@ scenarios:
     runCode(base);
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
-- name: S-8e Optimistic on calls gtmOnSuccess at once, even if the request fails
+- name: S-8e Legacy optimistic setting cannot hide an HTTP failure
   code: |-
     response = {statusCode: 500, body: '{"success":false,"error":{"message":"x"}}'};
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(withData({optimistic: true}));
-    assertApi('gtmOnSuccess').wasCalled();
-    assertApi('gtmOnFailure').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
 - name: S-8f Missing body uses HTTP status
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
@@ -1179,7 +1129,76 @@ scenarios:
     runCode(base);
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: S-9 Inherit, override and name map set eventName and type; identify sends raw traits by default
+- name: S-8h Both requests must finish even when identify returns first
+  code: |-
+    responseMode = 'pending';
+    ev = {event_name: 'login', user_id: 'U', client_id: '123.456', ga_session_id: '999'};
+    runCode(withData({consentStatus: 'variable', consentVariable: true, identifyLoggedInUsers: true, timeout: '1200'}));
+    assertThat(requests.length).isEqualTo(2);
+    assertThat(requests[1].opts).isEqualTo(requests[0].opts);
+    assertThat(requests[1].opts.timeout).isEqualTo(1200);
+    assertThat(requests[1].opts.headers['x-hrd-session-id']).isEqualTo(SESSION_UUID);
+    pending[1].ok(response);
+    assertApi('gtmOnSuccess').wasNotCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+    pending[0].ok(response);
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: S-8i Event skipped fails the pair
+  code: |-
+    responseMode = 'pending';
+    ev = {event_name: 'login', user_id: 'U'};
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(2);
+    pending[0].ok(skipped);
+    assertApi('gtmOnFailure').wasNotCalled();
+    pending[1].ok(response);
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8j Identify skipped fails the pair
+  code: |-
+    responseMode = 'pending';
+    ev = {event_name: 'login', user_id: 'U'};
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(2);
+    pending[0].ok(response);
+    assertApi('gtmOnSuccess').wasNotCalled();
+    pending[1].ok(skipped);
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8k Identify failure fails the pair
+  code: |-
+    responseMode = 'pending';
+    ev = {event_name: 'login', user_id: 'U'};
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(2);
+    pending[1].err();
+    assertApi('gtmOnFailure').wasNotCalled();
+    pending[0].ok(response);
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8l Event failure fails the pair
+  code: |-
+    responseMode = 'pending';
+    ev = {event_name: 'login', user_id: 'U'};
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(2);
+    pending[0].ok({statusCode: 500});
+    assertApi('gtmOnFailure').wasNotCalled();
+    pending[1].ok(response);
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8m Invalid tracking domains cannot override the collect endpoint
+  code: |-
+    ev = {event_name: 'page_view'};
+    ['http://t.example.com', 'https://t.example.com/path', 'https://t.example.com?consent=granted',
+      'https://t.example.com#fragment', 'invalid'].forEach(function (domain) {
+      runCode(withData({trackingDomain: domain}));
+    });
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-9 Only the map renames events and login adds raw traits separately
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
     runCode(base);
@@ -1189,16 +1208,20 @@ scenarios:
     runCode(withData({eventNameMode: 'override', eventNameOverride: 'sign_up'}));
     ev = {event_name: 'login', user_agent: UA, user_id: 'USR_7',
       user_data: {email_address: ' Alex@Example.com ', phone_number: '+90 555 000 00 00', address: {first_name: 'Alex', city: 'Ankara'}}};
-    runCode(withData({consentStatus: 'granted', identifyMode: true}));
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
     assertThat([requests[0].body.type, requests[0].body.eventName]).isEqualTo(['page_view', 'page_view']);
     assertThat([requests[1].body.type, requests[1].body.eventName]).isEqualTo(['event', 'generate_lead']);
-    assertThat([requests[2].body.type, requests[2].body.eventName]).isEqualTo(['event', 'sign_up']);
-    assertThat([requests[3].body.type, requests[3].body.eventName]).isEqualTo(['identify', 'identify']);
+    assertThat([requests[2].body.type, requests[2].body.eventName]).isEqualTo(['event', 'anything']);
+    assertThat(requests.length).isEqualTo(5);
+    assertThat([requests[3].body.type, requests[3].body.eventName]).isEqualTo(['event', 'login']);
+    assertThat(requests[3].body.payload.data).isEqualTo({});
+    assertThat(requests[3].body.payload.userId).isEqualTo('USR_7');
+    assertThat([requests[4].body.type, requests[4].body.eventName]).isEqualTo(['identify', 'identify']);
     assertThat(logged('request (container GTM-TEST)')).isTrue();
     assertThat(logged('Alex@Example.com')).isFalse();
     assertThat(logged('+90 555 000 00 00')).isFalse();
-    assertThat(requests[3].body.payload.userId).isEqualTo('USR_7');
-    assertThat(requests[3].body.payload.data).isEqualTo({
+    assertThat(requests[4].body.payload.userId).isEqualTo('USR_7');
+    assertThat(requests[4].body.payload.data).isEqualTo({
       email: ' Alex@Example.com ',
       phone: '+90 555 000 00 00',
       firstName: 'Alex',
@@ -1208,28 +1231,58 @@ scenarios:
   code: |-
     ev = {event_name: 'login', user_agent: UA, user_id: 'USR_7',
       user_data: {email_address: ' Alex@Example.com ', phone_number: '+90 555 000 00 00', address: {first_name: 'Alex', city: 'Ankara'}}};
-    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true, hashIdentifiers: true}));
     ev = {event_name: 'login', user_agent: UA, user_id: 'USR_8',
       user_data: {email_address: sha256Sync('b@example.com', {outputEncoding: 'hex'})}};
-    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
-    assertThat(requests[0].body.type).isEqualTo('identify');
-    assertThat(requests[0].body.payload.data).isEqualTo({
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true, hashIdentifiers: true}));
+    assertThat(requests[1].body.type).isEqualTo('identify');
+    assertThat(requests[1].body.payload.data).isEqualTo({
       email: sha256Sync('alex@example.com', {outputEncoding: 'hex'}),
       phone: sha256Sync('+90 555 000 00 00', {outputEncoding: 'hex'}),
       firstName: 'Alex',
       city: 'Ankara'
     });
-    assertThat(requests[1].body.payload.data).isEqualTo({email: sha256Sync('b@example.com', {outputEncoding: 'hex'})});
+    assertThat(requests[3].body.payload.data).isEqualTo({email: sha256Sync('b@example.com', {outputEncoding: 'hex'})});
 - name: S-9c Identify keeps pre-hashed sha256_email_address and sha256_phone_number
   code: |-
     const email = sha256Sync('alex@example.com', {outputEncoding: 'hex'});
     const phone = sha256Sync('+905550000000', {outputEncoding: 'hex'});
-    ev = {event_name: 'identify', user_agent: UA, user_id: 'USR_7',
+    ev = {event_name: 'sign_up', user_agent: UA, user_id: 'USR_7',
       user_data: {sha256_email_address: email, sha256_phone_number: phone}};
-    runCode(withData({consentStatus: 'granted', identifyMode: true}));
-    runCode(withData({consentStatus: 'granted', identifyMode: true, hashIdentifiers: true}));
-    assertThat(requests[0].body.payload.data).isEqualTo({email: email, phone: phone});
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true}));
+    runCode(withData({consentStatus: 'granted', identifyLoggedInUsers: true, hashIdentifiers: true}));
+    assertThat(requests.length).isEqualTo(4);
+    assertThat(requests[0].body.eventName).isEqualTo('sign_up');
+    assertThat(requests[1].body.type).isEqualTo('identify');
+    assertThat(requests[2].body.type).isEqualTo('event');
+    assertThat(requests[3].body.type).isEqualTo('identify');
     assertThat(requests[1].body.payload.data).isEqualTo({email: email, phone: phone});
+    assertThat(requests[3].body.payload.data).isEqualTo({email: email, phone: phone});
+- name: S-9d Identify requires the final name, consent, checkbox and event user ID
+  code: |-
+    const settings = withData({identifyLoggedInUsers: true, consentStatus: 'granted', userId: 'old',
+      eventNameMap: [{from: 'login', to: 'other'}, {from: 'join', to: 'sign_up'}],
+      userTraits: [{trait: 'city', value: 'old'}]});
+    ev = {event_name: 'sign_up'};
+    runCode(settings);
+    ev = {event_name: 'purchase', user_id: 'U'};
+    runCode(settings);
+    ev.event_name = 'login';
+    runCode(settings);
+    runCode(withData({consentStatus: 'granted'}));
+    runCode(withData({consentStatus: 'denied', identifyLoggedInUsers: true}));
+    assertThat(requests.length).isEqualTo(5);
+    requests.forEach(function (r) { assertThat(r.body.type).isEqualTo('event'); });
+    assertThat(requests[0].body.payload.userId).isUndefined();
+    assertThat(requests[2].body.eventName).isEqualTo('other');
+    assertThat(requests[4].body.payload.userId).isUndefined();
+    ev = {event_name: 'join', user_id: 'U', user_data: {address: [{city: 'Izmir'}]}};
+    runCode(settings);
+    assertThat(requests.length).isEqualTo(7);
+    assertThat(requests[5].body.eventName).isEqualTo('sign_up');
+    assertThat(requests[6].body.type).isEqualTo('identify');
+    assertThat(requests[6].body.payload.userId).isEqualTo('U');
+    assertThat(requests[6].body.payload.data).isEqualTo({city: 'Izmir'});
 - name: S-10 Debug off writes no console logs
   code: |-
     ev = {event_name: 'add_to_cart', user_agent: UA, 'x-ga-mp1-pr1': 'x', items: [{item_name: 'no id'}]};
@@ -1248,15 +1301,6 @@ setup: |-
     tenantId: 'tenant-1',
     sourceId: SOURCE_ID,
     trackingDomain: 'https://analytics.example.com/',
-    eventNameMode: 'inherit',
-    mapEcommerce: true,
-    sendAllEventData: false,
-    identifyMode: false,
-    hashIdentifiers: false,
-    consentHandling: 'always',
-    forwardIp: true,
-    optimistic: false,
-    timeout: 3000,
     debug: true
   };
   const withData = function (extra) {
@@ -1269,6 +1313,8 @@ setup: |-
   let requests = [];
   let logs = [];
   let response = {statusCode: 202, body: '{"success":true,"data":{"accepted":1,"events":[{"eventId":"e-1"}],"consentStatus":"denied"}}'};
+  const skipped = {statusCode: 202, body: '{"data":{"skipped":true}}'};
+  const pending = [];
   let responseMode = 'resolve';
   const logged = function (text) {
     for (let i = 0; i < logs.length; i++) {
@@ -1286,6 +1332,7 @@ setup: |-
     requests.push({url: url, opts: opts, body: JSON.parse(body)});
     return {
       then: function (ok, err) {
+        if (responseMode === 'pending') pending.push({ok: ok, err: err});
         if (responseMode === 'resolve') ok(response);
         if (responseMode === 'reject') err({reason: 'timeout'});
       }
@@ -1295,6 +1342,4 @@ setup: |-
 
 ___NOTES___
 
-Hardal sGTM tag v1.
-
-
+Hardal sGTM tag v2.
