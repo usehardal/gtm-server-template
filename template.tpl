@@ -93,6 +93,7 @@ ___TEMPLATE_PARAMETERS___
     "type": "RADIO",
     "name": "eventNameMode",
     "displayName": "Event name",
+    "help": "Don’t send the same event through both web and server GTM. Hardal counts it twice.",
     "simpleValueType": true,
     "defaultValue": "inherit",
     "radioItems": [
