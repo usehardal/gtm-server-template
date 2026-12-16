@@ -70,7 +70,7 @@ The tag reads event data, the request User-Agent and remote address, and the con
 - CI (`validate / checks`) runs `.github/scripts/validate.mjs` on every pull request and on pushes to `main`. It checks the template sections, JSON, YAML, JavaScript syntax, sandbox restrictions, permissions and `metadata.yaml`, then runs every S-1..S-10 test case. Run these commands locally.
 
 ```sh
-npm install --no-save --no-package-lock --prefix .github/scripts js-yaml@4.1.0
+npm install --no-save --no-package-lock --prefix .github/scripts js-yaml@4.1.0 acorn@8.14.1
 node .github/scripts/validate.mjs
 ```
 

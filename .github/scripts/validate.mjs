@@ -1,11 +1,12 @@
 // validate / checks: validates template.tpl and metadata.yaml at the repo root (section format,
 // JSON/YAML/JS validity, sandbox-subset lint, permission coverage) and runs every ___TESTS___
 // scenario against the sandboxed code taken from template.tpl with a mocked GTM test runtime.
-// Run from the repo root: npm install --no-save --prefix .github/scripts js-yaml@4.1.0 && node .github/scripts/validate.mjs
+// Run from the repo root: npm install --no-save --prefix .github/scripts js-yaml@4.1.0 acorn@8.14.1 && node .github/scripts/validate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import yaml from 'js-yaml';
+import * as acorn from 'acorn';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 let failures = 0;
@@ -45,11 +46,14 @@ function lintSandbox(code, apis, perms, label) {
 }
 
 // GTM's parser has no automatic semicolon insertion: a statement without ';' fails with
-// "Error parsing the input" and stops Run Tests. Code that relies on it no longer parses once
-// strings and line comments are removed and every line is joined into one.
+// "Error parsing the input" and stops Run Tests. acorn reports every semicolon it inserts,
+// including before '}' and at the end of the code.
 function reliesOnAsi(code) {
-  const oneLine = code.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''").replace(/\/\/.*$/gm, '').replace(/\n/g, ' ');
-  try { new Function(oneLine); return false; } catch { return true; }
+  let inserted = false;
+  try {
+    acorn.parse(code, { ecmaVersion: 2020, allowReturnOutsideFunction: true, onInsertedSemicolon: () => { inserted = true; } });
+  } catch { return false; } // a syntax error is reported by the parse check
+  return inserted;
 }
 
 function walkParams(params, names = []) {
