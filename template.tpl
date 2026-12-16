@@ -285,7 +285,15 @@ const ITEM_REQUIRED = ['item_id', 'item_name', 'item_brand', 'item_category', 'p
 const INTERNAL_KEYS = ['event_name', 'client_id', 'user_id', 'user_data', 'user_properties',
   'ip_override', 'user_agent', 'consent_state', 'page_location', 'page_referrer', 'page_title',
   'page_hostname', 'page_path', 'page_encoding', 'items', 'leads', 'ecommerce', 'screen_resolution',
-  'language', 'engagement_time_msec', 'debug_mode'];
+  'language', 'engagement_time_msec', 'debug_mode', 'ignore_referrer'];
+// Words in a parameter name that suggest personal data or a user, device or click identifier.
+const PERSONAL_WORDS = ['email', 'mail', 'phone', 'tel', 'mobile', 'user', 'username', 'uid',
+  'customer', 'member', 'account', 'contact', 'visitor', 'client', 'session', 'device', 'anonymous',
+  'address', 'street', 'zip', 'postal', 'postcode', 'ip', 'birthday', 'birthdate', 'dob', 'gender',
+  'surname', 'password', 'token', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'fbp', 'fbc',
+  'msclkid', 'ttclid'];
+const PERSONAL_JOINED = ['email', 'phone', 'firstname', 'lastname', 'fullname', 'username', 'userid',
+  'clientid', 'sessionid', 'customerid', 'forwardedfor', 'address', 'password'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -345,19 +353,36 @@ function readConsent() {
   return 'unknown';
 }
 
-// Forward an event's own parameter only if it is a plain value without an identity-like name.
+// Splits snake_case, kebab-case and camelCase keys into lowercase words.
+function keyWords(key) {
+  const words = [];
+  let word = '';
+  let prevLower = false;
+  key.split('').forEach(function (ch) {
+    const upper = LETTERS.indexOf(ch) !== -1;
+    if (ch === '_' || ch === '-' || ch === '.' || ch === ' ' || (upper && prevLower)) {
+      if (word) words.push(word);
+      word = '';
+    }
+    if (ch !== '_' && ch !== '-' && ch !== '.' && ch !== ' ') word = word + ch.toLowerCase();
+    prevLower = !upper && ch.toLowerCase() !== ch.toUpperCase();
+  });
+  if (word) words.push(word);
+  return words;
+}
+
+// Forward an event's own parameter only if it is a plain value without a personal-data name.
 function isEventParameter(key, value) {
   if (key.indexOf('x-') === 0 || INTERNAL_KEYS.indexOf(key) !== -1 || !isSet(value)) return false;
   const t = getType(value);
   if (t !== 'string' && t !== 'number' && t !== 'boolean') return false;
-  const k = key.toLowerCase().split('_').join('').split('-').join('');
-  if (['customerid', 'fullname', 'postalcode', 'name', 'postcode'].indexOf(k) !== -1) return false;
-  const identity = ['email', 'phone', 'user', 'clientid', 'session', 'visitor', 'forwardedfor',
-    'address', 'firstname', 'lastname'];
-  for (let i = 0; i < identity.length; i++) {
-    if (k.indexOf(identity[i]) !== -1) return false;
+  const words = keyWords(key);
+  const joined = words.join('');
+  if (joined === 'name') return false;
+  for (let i = 0; i < PERSONAL_JOINED.length; i++) {
+    if (joined.indexOf(PERSONAL_JOINED[i]) !== -1) return false;
   }
-  return k.indexOf('ip') !== 0 && k.slice(-2) !== 'ip';
+  return !words.some(function (w) { return PERSONAL_WORDS.indexOf(w) !== -1; });
 }
 
 function normaliseItem(raw, ctx) {
@@ -915,8 +940,8 @@ scenarios:
     runCode(withData({sendAllEventData: true}));
     runCode(withData({consentHandling: 'required'}));
     runCode(withData({identifyLoggedInUsers: true}));
-    assertThat(requests.length).isEqualTo(2)
-    assertThat(requests[1]).isEqualTo(requests[0])
+    assertThat(requests.length).isEqualTo(2);
+    assertThat(requests[1]).isEqualTo(requests[0]);
     assertThat(requests[0].body.type).isEqualTo('event');
     assertThat(requests[0].opts.headers['x-hrd-consent']).isUndefined();
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isUndefined();
@@ -1161,11 +1186,16 @@ scenarios:
       user_agent: UA, page_location: 'https://shop.example.com/', page_hostname: 'shop.example.com',
       engagement_time_msec: 100, debug_mode: true, 'x-ga-protocol_version': '2', 'x-sst-system_properties': {},
       email: 'a@example.com', customer_phone: '555', first_name: 'A', name: 'A', user_type: 'vip', zip: '34000',
-      event_location: {country: 'TR'}, tags: ['a'], user_properties: {plan: 'pro'}};
+      event_location: {country: 'TR'}, tags: ['a'], user_properties: {plan: 'pro'}, customer_name: 'Ann',
+      contactName: 'Ann', zip_code: '34000', uid: 'u1', device_id: 'd', member_id: 'm', account_id: 'a',
+      gclid: 'g', fbp: 'f', ignore_referrer: true, emailAddress: 'a@example.com', ipAddress: '1.2.3.4',
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round'};
     runCode(withData({consentStatus: 'granted', customParameters: [{key: 'position', value: '1'}]}));
     runCode(withData({consentStatus: 'denied'}));
-    assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false});
-    assertThat(requests[1].body.payload.data).isEqualTo({button_name: 'hero_cta', position: 2, visible: false});
+    assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false,
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round'});
+    assertThat(requests[1].body.payload.data).isEqualTo({button_name: 'hero_cta', position: 2, visible: false,
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round'});
     ev = {event_name: 'click', page_location: 'https://shop.example.com/', link_url: 'https://docs.example.com/',
       percent_scrolled: 90};
     runCode(withData({eventNameMap: [{from: 'click', to: 'outbound_click'}]}));
