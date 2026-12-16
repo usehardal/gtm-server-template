@@ -46,7 +46,7 @@ The tag keeps the incoming name unless **Advanced → Event name map** renames i
 
 Ecommerce mapping is automatic. The tag copies standard fields such as value, currency, tax, shipping, coupon, `transaction_id`, `lead_id` and `event_id` into `payload.data`. Use **Custom parameters** to add or override values by key.
 
-- Send GA4-shaped `items` or `leads`. The tag uses `ecommerce.items` or `ecommerce.leads` when the corresponding top-level array is absent. When it uses either nested array, sibling ecommerce fields fill in missing event fields. Top-level values take precedence, including `0`. Two nonempty arrays on one event cause failure before sending. Unknown item fields are kept. Missing item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
+- Send GA4-shaped `items` or `leads`. The tag uses `ecommerce.items` or `ecommerce.leads` when the corresponding top-level array is absent. When it uses either nested array, sibling ecommerce fields fill in missing event fields. Top-level values take precedence, including `0`. Two nonempty arrays on one event cause failure before sending. Unknown item fields are kept. Missing or invalid item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
 - `generate_lead` works with or without `lead_id`.
 - `scroll_depth` requires `percent` or `percent_scrolled` of 25, 50, 75, 90 or 100.
 - `outbound_click` requires absolute URLs for `page_location` and `linkUrl` (or `link_url`). The tag derives `linkDomain` from the destination. Map only outbound clicks.
