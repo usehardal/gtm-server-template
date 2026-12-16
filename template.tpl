@@ -189,7 +189,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "Extra parameters added to every event."
+        "help": "Add or override parameters on every event. The event's own parameters are sent without setup."
       },
       {
         "type": "RADIO",
@@ -281,6 +281,26 @@ const ITEM_STRING = ['item_id', 'item_name', 'item_brand', 'item_category', 'ite
   'coupon'];
 const ITEM_NUMBER = ['price', 'discount', 'index'];
 const ITEM_REQUIRED = ['item_id', 'item_name', 'item_brand', 'item_category', 'price'];
+// Event data keys never forwarded as event parameters (identity, network or GA4 internals).
+const INTERNAL_KEYS = ['event_name', 'client_id', 'user_id', 'user_data', 'user_properties',
+  'ip_override', 'user_agent', 'consent_state', 'page_location', 'page_referrer', 'page_title',
+  'page_hostname', 'page_path', 'page_encoding', 'items', 'leads', 'ecommerce', 'screen_resolution',
+  'language', 'engagement_time_msec', 'debug_mode', 'ignore_referrer'];
+// Words in a parameter name that suggest personal data or a user, device or click identifier.
+const PERSONAL_WORDS = ['email', 'mail', 'phone', 'tel', 'mobile', 'user', 'username', 'uid',
+  'customer', 'member', 'account', 'contact', 'visitor', 'client', 'session', 'device', 'anonymous',
+  'address', 'street', 'zip', 'postal', 'postcode', 'ip', 'birthday', 'birthdate', 'dob', 'gender',
+  'surname', 'password', 'token', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'fbp', 'fbc',
+  'msclkid', 'ttclid', 'birth', 'card', 'iban', 'national', 'passport', 'ssn', 'tax',
+  // Turkish
+  'telefon', 'gsm', 'eposta', 'posta', 'adres', 'soyad', 'soyadi', 'kimlik', 'tckn', 'dogum', 'kart', 'vergi'];
+// Also matched inside compact spellings such as accountid, deviceid or zipcode.
+const PERSONAL_JOINED = ['email', 'phone', 'firstname', 'lastname', 'fullname', 'surname', 'username',
+  'userid', 'clientid', 'sessionid', 'customerid', 'customername', 'memberid', 'accountid', 'deviceid',
+  'visitorid', 'anonymousid', 'contactid', 'contactname', 'zipcode', 'postalcode', 'postcode',
+  'forwardedfor', 'address', 'password', 'birthdate', 'dateofbirth', 'gclid', 'fbclid', 'msclkid',
+  'ttclid', 'cardnumber', 'creditcard', 'iban', 'nationalid', 'passport', 'taxid', 'telefon', 'eposta',
+  'adres', 'soyad', 'kimlik', 'tckn', 'dogum', 'vergi'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -346,6 +366,38 @@ function readConsent() {
   return 'unknown';
 }
 
+// Splits snake_case, kebab-case and camelCase keys into lowercase words.
+function keyWords(key) {
+  const words = [];
+  let word = '';
+  let prevLower = false;
+  key.split('').forEach(function (ch) {
+    const upper = LETTERS.indexOf(ch) !== -1;
+    if (ch === '_' || ch === '-' || ch === '.' || ch === ' ' || (upper && prevLower)) {
+      if (word) words.push(word);
+      word = '';
+    }
+    if (ch !== '_' && ch !== '-' && ch !== '.' && ch !== ' ') word = word + ch.toLowerCase();
+    prevLower = !upper && ch.toLowerCase() !== ch.toUpperCase();
+  });
+  if (word) words.push(word);
+  return words;
+}
+
+// Forward an event's own parameter only if it is a plain value without a personal-data name.
+function isEventParameter(key, value) {
+  if (key.indexOf('x-') === 0 || INTERNAL_KEYS.indexOf(key) !== -1 || !isSet(value)) return false;
+  const t = getType(value);
+  if (t !== 'string' && t !== 'number' && t !== 'boolean') return false;
+  const words = keyWords(key);
+  const joined = words.join('');
+  if (joined === 'name') return false;
+  for (let i = 0; i < PERSONAL_JOINED.length; i++) {
+    if (joined.indexOf(PERSONAL_JOINED[i]) !== -1) return false;
+  }
+  return !words.some(function (w) { return PERSONAL_WORDS.indexOf(w) !== -1; });
+}
+
 function normaliseItem(raw, ctx) {
   if (getType(raw) !== 'object') return undefined;
   const out = {};
@@ -381,8 +433,17 @@ function normaliseItem(raw, ctx) {
 
 function buildData(name) {
   const d = {};
-  if (name === 'scroll_depth') d.percent = ev.percent || ev.percent_scrolled;
-  if (name === 'outbound_click') d.linkUrl = ev.linkUrl || ev.link_url;
+  Object.keys(ev).forEach(function (k) {
+    if (isEventParameter(k, ev[k])) d[k] = ev[k];
+  });
+  if (name === 'scroll_depth') {
+    d.percent = ev.percent || ev.percent_scrolled;
+    Object.delete(d, 'percent_scrolled');
+  }
+  if (name === 'outbound_click') {
+    d.linkUrl = ev.linkUrl || ev.link_url;
+    Object.delete(d, 'link_url');
+  }
   const ecommerce = getType(ev.ecommerce) === 'object' ? ev.ecommerce : {};
   const useEcommerceFields = (ev.items === undefined && getType(ecommerce.items) === 'array') ||
     (ev.leads === undefined && getType(ecommerce.leads) === 'array');
@@ -875,7 +936,7 @@ scenarios:
         {key: 'userId', value: 'U'}, {key: 'X-Forwarded-For', value: 'custom'},
         {key: 'coupon', value: [details]}, {key: 'user_data', value: details}]}));
       const r = requests[i];
-      assertThat(r.body.payload.data).isEqualTo({items: [item], method: details, userId: 'U',
+      assertThat(r.body.payload.data).isEqualTo({items: [item], method: details, extra: 'unused', userId: 'U',
         'X-Forwarded-For': 'custom', coupon: [details], user_data: details});
       assertThat(r.body.payload.url).isEqualTo(ev.page_location);
       assertThat(r.body.payload.referrer).isEqualTo(ev.page_referrer);
@@ -1133,8 +1194,34 @@ scenarios:
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
     assertThat(requests[0].body.eventName).isEqualTo('login');
     assertThat(requests[0].body.payload.userId).isEqualTo('real');
-    assertThat(requests[0].body.payload.data).isEqualTo({method: 'sms', customer_id: 'C',
+    assertThat(requests[0].body.payload.data).isEqualTo({method: 'sms', customer_id: 'C', extra: 'ignore',
       items: [{item_id: 'A', quantity: 1, customer_id: 'C'}], leads: []});
+- name: S-7j Custom event parameters are forwarded without per-key setup
+  code: |-
+    ev = {event_name: 'qa_custom_click', button_name: 'hero_cta', position: 2, visible: false, label: '',
+      client_id: '123.456', ga_session_id: '999', ga_session_number: 3, user_id: 'U', ip_override: '198.51.100.7',
+      user_agent: UA, page_location: 'https://shop.example.com/', page_hostname: 'shop.example.com',
+      engagement_time_msec: 100, debug_mode: true, 'x-ga-protocol_version': '2', 'x-sst-system_properties': {},
+      email: 'a@example.com', customer_phone: '555', first_name: 'A', name: 'A', user_type: 'vip', zip: '34000',
+      event_location: {country: 'TR'}, tags: ['a'], user_properties: {plan: 'pro'}, customer_name: 'Ann',
+      contactName: 'Ann', zip_code: '34000', uid: 'u1', device_id: 'd', member_id: 'm', account_id: 'a',
+      gclid: 'g', fbp: 'f', ignore_referrer: true, emailAddress: 'a@example.com', ipAddress: '1.2.3.4',
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round', accountid: 'a', deviceid: 'd', zipcode: '34000',
+      memberid: 'm', customername: 'Ann', visitorid: 'v', anonymousid: 'x', postalcode: '1', dateofbirth: '2000',
+      telefon: '555', cep_telefonu: '555', eposta: 'a', e_posta: 'a', adres: 'x', ad_soyad: 'A B',
+      tc_kimlik: '1', tckn: '1', dogum_tarihi: '2000', iban: 'TR', card_number: '4', national_id: '1',
+      passport_no: 'P', ssn: '1', tax_id: '1', birth_year: 2000, kart_no: '4', vergi_no: '1'};
+    runCode(withData({consentStatus: 'granted', customParameters: [{key: 'position', value: '1'}]}));
+    runCode(withData({consentStatus: 'denied'}));
+    assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false,
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round'});
+    assertThat(requests[1].body.payload.data).isEqualTo({button_name: 'hero_cta', position: 2, visible: false,
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round'});
+    ev = {event_name: 'click', page_location: 'https://shop.example.com/', link_url: 'https://docs.example.com/',
+      percent_scrolled: 90};
+    runCode(withData({eventNameMap: [{from: 'click', to: 'outbound_click'}]}));
+    assertThat(requests[2].body.payload.data).isEqualTo({percent_scrolled: 90,
+      linkUrl: 'https://docs.example.com/', linkDomain: 'docs.example.com'});
 - name: S-8a 202 accepted calls gtmOnSuccess
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
