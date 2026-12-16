@@ -189,7 +189,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "Extra parameters added to every event."
+        "help": "Add or override parameters on every event. The event's own parameters are sent without setup."
       },
       {
         "type": "RADIO",
@@ -281,6 +281,11 @@ const ITEM_STRING = ['item_id', 'item_name', 'item_brand', 'item_category', 'ite
   'coupon'];
 const ITEM_NUMBER = ['price', 'discount', 'index'];
 const ITEM_REQUIRED = ['item_id', 'item_name', 'item_brand', 'item_category', 'price'];
+// Event data keys never forwarded as event parameters (identity, network or GA4 internals).
+const INTERNAL_KEYS = ['event_name', 'client_id', 'user_id', 'user_data', 'user_properties',
+  'ip_override', 'user_agent', 'consent_state', 'page_location', 'page_referrer', 'page_title',
+  'page_hostname', 'page_path', 'page_encoding', 'items', 'leads', 'ecommerce', 'screen_resolution',
+  'language', 'engagement_time_msec', 'debug_mode'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -340,6 +345,21 @@ function readConsent() {
   return 'unknown';
 }
 
+// Forward an event's own parameter only if it is a plain value without an identity-like name.
+function isEventParameter(key, value) {
+  if (key.indexOf('x-') === 0 || INTERNAL_KEYS.indexOf(key) !== -1 || !isSet(value)) return false;
+  const t = getType(value);
+  if (t !== 'string' && t !== 'number' && t !== 'boolean') return false;
+  const k = key.toLowerCase().split('_').join('').split('-').join('');
+  if (['customerid', 'fullname', 'postalcode', 'name', 'postcode'].indexOf(k) !== -1) return false;
+  const identity = ['email', 'phone', 'user', 'clientid', 'session', 'visitor', 'forwardedfor',
+    'address', 'firstname', 'lastname'];
+  for (let i = 0; i < identity.length; i++) {
+    if (k.indexOf(identity[i]) !== -1) return false;
+  }
+  return k.indexOf('ip') !== 0 && k.slice(-2) !== 'ip';
+}
+
 function normaliseItem(raw, ctx) {
   if (getType(raw) !== 'object') return undefined;
   const out = {};
@@ -375,8 +395,17 @@ function normaliseItem(raw, ctx) {
 
 function buildData(name) {
   const d = {};
-  if (name === 'scroll_depth') d.percent = ev.percent || ev.percent_scrolled;
-  if (name === 'outbound_click') d.linkUrl = ev.linkUrl || ev.link_url;
+  Object.keys(ev).forEach(function (k) {
+    if (isEventParameter(k, ev[k])) d[k] = ev[k];
+  });
+  if (name === 'scroll_depth') {
+    d.percent = ev.percent || ev.percent_scrolled;
+    Object.delete(d, 'percent_scrolled');
+  }
+  if (name === 'outbound_click') {
+    d.linkUrl = ev.linkUrl || ev.link_url;
+    Object.delete(d, 'link_url');
+  }
   const ecommerce = getType(ev.ecommerce) === 'object' ? ev.ecommerce : {};
   const useEcommerceFields = (ev.items === undefined && getType(ecommerce.items) === 'array') ||
     (ev.leads === undefined && getType(ecommerce.leads) === 'array');
@@ -870,7 +899,7 @@ scenarios:
         {key: 'userId', value: 'U'}, {key: 'X-Forwarded-For', value: 'custom'},
         {key: 'coupon', value: [details]}, {key: 'user_data', value: details}]}));
       const r = requests[i];
-      assertThat(r.body.payload.data).isEqualTo({items: [item], method: details, userId: 'U',
+      assertThat(r.body.payload.data).isEqualTo({items: [item], method: details, extra: 'unused', userId: 'U',
         'X-Forwarded-For': 'custom', coupon: [details], user_data: details});
       assertThat(r.body.payload.url).isEqualTo(ev.page_location);
       assertThat(r.body.payload.referrer).isEqualTo(ev.page_referrer);
@@ -1123,8 +1152,25 @@ scenarios:
     assertThat(requests[0].opts.headers['X-Forwarded-For']).isEqualTo('203.0.113.9');
     assertThat(requests[0].body.eventName).isEqualTo('login');
     assertThat(requests[0].body.payload.userId).isEqualTo('real');
-    assertThat(requests[0].body.payload.data).isEqualTo({method: 'sms', customer_id: 'C',
+    assertThat(requests[0].body.payload.data).isEqualTo({method: 'sms', customer_id: 'C', extra: 'ignore',
       items: [{item_id: 'A', quantity: 1, customer_id: 'C'}], leads: []});
+- name: S-7j Custom event parameters are forwarded without per-key setup
+  code: |-
+    ev = {event_name: 'qa_custom_click', button_name: 'hero_cta', position: 2, visible: false, label: '',
+      client_id: '123.456', ga_session_id: '999', ga_session_number: 3, user_id: 'U', ip_override: '198.51.100.7',
+      user_agent: UA, page_location: 'https://shop.example.com/', page_hostname: 'shop.example.com',
+      engagement_time_msec: 100, debug_mode: true, 'x-ga-protocol_version': '2', 'x-sst-system_properties': {},
+      email: 'a@example.com', customer_phone: '555', first_name: 'A', name: 'A', user_type: 'vip', zip: '34000',
+      event_location: {country: 'TR'}, tags: ['a'], user_properties: {plan: 'pro'}};
+    runCode(withData({consentStatus: 'granted', customParameters: [{key: 'position', value: '1'}]}));
+    runCode(withData({consentStatus: 'denied'}));
+    assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false});
+    assertThat(requests[1].body.payload.data).isEqualTo({button_name: 'hero_cta', position: 2, visible: false});
+    ev = {event_name: 'click', page_location: 'https://shop.example.com/', link_url: 'https://docs.example.com/',
+      percent_scrolled: 90};
+    runCode(withData({eventNameMap: [{from: 'click', to: 'outbound_click'}]}));
+    assertThat(requests[2].body.payload.data).isEqualTo({percent_scrolled: 90,
+      linkUrl: 'https://docs.example.com/', linkDomain: 'docs.example.com'});
 - name: S-8a 202 accepted calls gtmOnSuccess
   code: |-
     ev = {event_name: 'page_view', user_agent: UA};
