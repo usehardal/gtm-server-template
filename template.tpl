@@ -291,13 +291,16 @@ const PERSONAL_WORDS = ['email', 'mail', 'phone', 'tel', 'mobile', 'user', 'user
   'customer', 'member', 'account', 'contact', 'visitor', 'client', 'session', 'device', 'anonymous',
   'address', 'street', 'zip', 'postal', 'postcode', 'ip', 'birthday', 'birthdate', 'dob', 'gender',
   'surname', 'password', 'token', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'fbp', 'fbc',
-  'msclkid', 'ttclid'];
+  'msclkid', 'ttclid', 'birth', 'card', 'iban', 'national', 'passport', 'ssn', 'tax',
+  // Turkish
+  'telefon', 'gsm', 'eposta', 'posta', 'adres', 'soyad', 'soyadi', 'kimlik', 'tckn', 'dogum', 'kart', 'vergi'];
 // Also matched inside compact spellings such as accountid, deviceid or zipcode.
 const PERSONAL_JOINED = ['email', 'phone', 'firstname', 'lastname', 'fullname', 'surname', 'username',
   'userid', 'clientid', 'sessionid', 'customerid', 'customername', 'memberid', 'accountid', 'deviceid',
   'visitorid', 'anonymousid', 'contactid', 'contactname', 'zipcode', 'postalcode', 'postcode',
   'forwardedfor', 'address', 'password', 'birthdate', 'dateofbirth', 'gclid', 'fbclid', 'msclkid',
-  'ttclid'];
+  'ttclid', 'cardnumber', 'creditcard', 'iban', 'nationalid', 'passport', 'taxid', 'telefon', 'eposta',
+  'adres', 'soyad', 'kimlik', 'tckn', 'dogum', 'vergi'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -1204,7 +1207,10 @@ scenarios:
       contactName: 'Ann', zip_code: '34000', uid: 'u1', device_id: 'd', member_id: 'm', account_id: 'a',
       gclid: 'g', fbp: 'f', ignore_referrer: true, emailAddress: 'a@example.com', ipAddress: '1.2.3.4',
       membership: 'gold', tooltip: 'Buy', trip_type: 'round', accountid: 'a', deviceid: 'd', zipcode: '34000',
-      memberid: 'm', customername: 'Ann', visitorid: 'v', anonymousid: 'x', postalcode: '1', dateofbirth: '2000'};
+      memberid: 'm', customername: 'Ann', visitorid: 'v', anonymousid: 'x', postalcode: '1', dateofbirth: '2000',
+      telefon: '555', cep_telefonu: '555', eposta: 'a', e_posta: 'a', adres: 'x', ad_soyad: 'A B',
+      tc_kimlik: '1', tckn: '1', dogum_tarihi: '2000', iban: 'TR', card_number: '4', national_id: '1',
+      passport_no: 'P', ssn: '1', tax_id: '1', birth_year: 2000, kart_no: '4', vergi_no: '1'};
     runCode(withData({consentStatus: 'granted', customParameters: [{key: 'position', value: '1'}]}));
     runCode(withData({consentStatus: 'denied'}));
     assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false,
