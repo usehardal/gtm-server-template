@@ -327,6 +327,12 @@ function toNumber(v) {
   return n === n ? n : undefined;
 }
 
+// GTM's makeInteger returns 0 for a value that is not a number, so check it first.
+function toInteger(v) {
+  const n = toNumber(v);
+  return n === undefined ? undefined : makeInteger(n);
+}
+
 function parseValue(v) {
   const t = getType(v);
   if (t === 'number') return v >= 0 ? v : undefined;
@@ -407,8 +413,8 @@ function normaliseItem(raw, ctx) {
       if (n !== undefined) out[k] = n;
     }
   });
-  const q = isSet(raw.quantity) ? makeInteger(raw.quantity) : undefined;
-  if (q === undefined || q !== q) {
+  const q = isSet(raw.quantity) ? toInteger(raw.quantity) : undefined;
+  if (q === undefined) {
     out.quantity = 1;
     debug('item quantity missing, defaulted to 1');
   } else {
@@ -463,10 +469,7 @@ function buildData(name) {
   normaliseField('currency', parseCurrency);
   normaliseField('tax', toNumber);
   normaliseField('shipping', toNumber);
-  normaliseField('trial_days', function (value) {
-    const days = makeInteger(value);
-    return days === days ? days : undefined;
-  });
+  normaliseField('trial_days', toInteger);
   if (getType(d.items) === 'array') {
     const items = [];
     d.items.forEach(function (raw) {
@@ -643,7 +646,9 @@ function run() {
       payload: eventPayload
     };
     sendHttpRequest(url, options, JSON.stringify(body)).then(function (res) {
-      const parsed = res && isSet(res.body) ? JSON.parse(res.body) : undefined;
+      // Parse only a JSON object that can carry skipped: JSON.parse throws on other bodies.
+      const text = res && getType(res.body) === 'string' ? res.body.trim() : '';
+      const parsed = text.indexOf('{') === 0 && text.indexOf('"skipped"') !== -1 ? JSON.parse(text) : undefined;
       const skipped = !!(parsed && parsed.data && parsed.data.skipped === true);
       const reason = skipped && ['bot-request', 'gtm-renderer-context'].indexOf(parsed.data.reason) !== -1 ?
         ': ' + parsed.data.reason : '';
@@ -1069,6 +1074,11 @@ scenarios:
     assertThat(requests[0].body.payload.data.trial_days).isEqualTo(7);
     assertThat(requests[1].body.payload.data.trial_days).isEqualTo(14);
     assertThat(requests[2].body.payload.data.trial_days).isUndefined();
+- name: S-7b3 Invalid item quantity defaults to 1
+  code: |-
+    ev = {event_name: 'add_to_cart', items: [{item_id: 'A', quantity: 'invalid'}, {item_id: 'B', quantity: '3'}]};
+    runCode(base);
+    assertThat(requests[0].body.payload.data.items).isEqualTo([{item_id: 'A', quantity: 1}, {item_id: 'B', quantity: 3}]);
 - name: S-7c Mapped scroll and native scroll use numeric thresholds
   code: |-
     ev = {event_name: 'scroll', percent_scrolled: '90'};

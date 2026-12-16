@@ -46,7 +46,7 @@ The tag keeps the incoming name unless **Advanced → Event name map** renames i
 
 Ecommerce mapping is automatic. The tag copies standard fields such as value, currency, tax, shipping, coupon, `transaction_id`, `lead_id` and `event_id` into `payload.data`. The event's own parameters, such as `button_name` on a custom event, go into `payload.data` too, without setup. The tag forwards only text, number and true/false values. It never forwards GA4 internals (`x-ga-*`, `client_id`, session fields, `user_id`, `user_data`, user properties, IP, user agent and page fields) or keys whose names suggest personal data or an identifier, such as `email`, `phone`, `customer_name`, `user`, `uid`, `device_id`, `account_id`, `address`, `zip_code`, `ip` or click IDs like `gclid`. A key named just `name` is not sent. Use **Custom parameters** to add or override values by key.
 
-- Send GA4-shaped `items` or `leads`. The tag uses `ecommerce.items` or `ecommerce.leads` when the corresponding top-level array is absent. When it uses either nested array, sibling ecommerce fields fill in missing event fields. Top-level values take precedence, including `0`. Two nonempty arrays on one event cause failure before sending. Unknown item fields are kept. Missing item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
+- Send GA4-shaped `items` or `leads`. The tag uses `ecommerce.items` or `ecommerce.leads` when the corresponding top-level array is absent. When it uses either nested array, sibling ecommerce fields fill in missing event fields. Top-level values take precedence, including `0`. Two nonempty arrays on one event cause failure before sending. Unknown item fields are kept. Missing or invalid item quantity defaults to 1. Legacy `x-ga-mp1-*` fields do not populate items.
 - `generate_lead` works with or without `lead_id`.
 - `scroll_depth` requires `percent` or `percent_scrolled` of 25, 50, 75, 90 or 100.
 - `outbound_click` requires absolute URLs for `page_location` and `linkUrl` (or `link_url`). The tag derives `linkDomain` from the destination. Map only outbound clicks.
@@ -70,7 +70,7 @@ The tag reads event data, the request User-Agent and remote address, and the con
 - CI (`validate / checks`) runs `.github/scripts/validate.mjs` on every pull request and on pushes to `main`. It checks the template sections, JSON, YAML, JavaScript syntax, sandbox restrictions, permissions and `metadata.yaml`, then runs every S-1..S-10 test case. Run these commands locally.
 
 ```sh
-npm install --no-save --no-package-lock --prefix .github/scripts js-yaml@4.1.0
+npm install --no-save --no-package-lock --prefix .github/scripts js-yaml@4.1.0 acorn@8.14.1
 node .github/scripts/validate.mjs
 ```
 
