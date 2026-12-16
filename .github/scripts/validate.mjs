@@ -1,11 +1,12 @@
 // validate / checks: validates template.tpl and metadata.yaml at the repo root (section format,
 // JSON/YAML/JS validity, sandbox-subset lint, permission coverage) and runs every ___TESTS___
 // scenario against the sandboxed code taken from template.tpl with a mocked GTM test runtime.
-// Run from the repo root: npm install --no-save --prefix .github/scripts js-yaml@4.1.0 && node .github/scripts/validate.mjs
+// Run from the repo root: npm install --no-save --prefix .github/scripts js-yaml@4.1.0 acorn@8.14.1 && node .github/scripts/validate.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import yaml from 'js-yaml';
+import * as acorn from 'acorn';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 let failures = 0;
@@ -32,6 +33,7 @@ function lintSandbox(code, apis, perms, label) {
   ok(!/for\s*\([^)]*\sin\s/.test(stripped), label + ': no for...in');
   ok(!/\bclass\s/.test(stripped) && !/\bthis\b/.test(stripped), label + ': no class/this');
   ok(!/[=(,:]\s*\/[^/*\s][^/\n]*\/[gimsuy]*/.test(stripped), label + ': no regex literals');
+  ok(!reliesOnAsi(code), label + ': every statement ends with a semicolon');
   const req = [...code.matchAll(/require\('([^']+)'\)/g)].map((m) => m[1]);
   const unknown = req.filter((r) => !(r in apis));
   ok(unknown.length === 0, label + ': only known sandbox APIs required (' + req.length + ')' + (unknown.length ? ' unknown: ' + unknown : ''));
@@ -41,6 +43,17 @@ function lintSandbox(code, apis, perms, label) {
   const unused = perms.filter((p) => !needed.includes(p));
   ok(unused.length === 0, label + ': no unused permissions' + (unused.length ? ' unused: ' + unused : ''));
   try { new Function('data', 'require', code); ok(true, label + ': JavaScript parses'); } catch (e) { ok(false, label + ': JavaScript parses: ' + e.message); }
+}
+
+// GTM's parser has no automatic semicolon insertion: a statement without ';' fails with
+// "Error parsing the input" and stops Run Tests. acorn reports every semicolon it inserts,
+// including before '}' and at the end of the code.
+function reliesOnAsi(code) {
+  let inserted = false;
+  try {
+    acorn.parse(code, { ecmaVersion: 2020, allowReturnOutsideFunction: true, onInsertedSemicolon: () => { inserted = true; } });
+  } catch { return false; } // a syntax error is reported by the parse check
+  return inserted;
 }
 
 function walkParams(params, names = []) {
@@ -69,11 +82,13 @@ function deepEqual(a, b) {
 function defaults(store) {
   return {
     makeNumber: (v) => Number(v),
-    makeInteger: (v) => { const n = Number(v); return Number.isNaN(n) ? NaN : Math.trunc(n); },
+    // GTM's makeInteger returns 0, not NaN, for a value that is not a number.
+    makeInteger: (v) => { const n = Number(v); return Number.isNaN(n) ? 0 : Math.trunc(n); },
     makeString: (v) => String(v),
     getType,
     Object: { keys: Object.keys, values: Object.values, entries: Object.entries, freeze: Object.freeze, delete: (o, k) => { delete o[k]; return true; } },
-    JSON: { parse: (s) => { try { return JSON.parse(s); } catch { return undefined; } }, stringify: (v) => JSON.stringify(v) },
+    // GTM's Tests tab throws on a body that is not JSON.
+    JSON: { parse: (s) => JSON.parse(s), stringify: (v) => JSON.stringify(v) },
     Math,
     sha256Sync: (input, opts) => crypto.createHash('sha256').update(String(input), 'utf8').digest(opts && opts.outputEncoding === 'hex' ? 'hex' : 'base64'),
     parseUrl: (u) => { try { const x = new URL(u); return { href: x.href, origin: x.origin, protocol: x.protocol, host: x.host, hostname: x.hostname, port: x.port, pathname: x.pathname, search: x.search, hash: x.hash }; } catch { return undefined; } },
@@ -181,6 +196,9 @@ function verify(dir, kind) {
 
   console.log('  -- test scenarios');
   const results = {};
+  const unterminated = [{ name: 'setup', code: tests.setup || '' }].concat(tests.scenarios)
+    .filter((sc) => reliesOnAsi(sc.code)).map((sc) => sc.name.split(' ')[0]);
+  ok(unterminated.length === 0, 'every test statement ends with a semicolon' + (unterminated.length ? ' (' + unterminated + ')' : ''));
   for (const sc of tests.scenarios) {
     const id = sc.name.split(' ')[0].replace(/[a-z]\d*$/, '');
     try { runScenario(code, tests.setup || '', sc.code); console.log('  PASS ' + sc.name); results[id] = results[id] !== false; } catch (e) { failures++; console.log('  FAIL ' + sc.name + ': ' + e.message); results[id] = false; }
