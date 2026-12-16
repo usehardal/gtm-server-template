@@ -32,8 +32,7 @@ function lintSandbox(code, apis, perms, label) {
   ok(!/for\s*\([^)]*\sin\s/.test(stripped), label + ': no for...in');
   ok(!/\bclass\s/.test(stripped) && !/\bthis\b/.test(stripped), label + ': no class/this');
   ok(!/[=(,:]\s*\/[^/*\s][^/\n]*\/[gimsuy]*/.test(stripped), label + ': no regex literals');
-  const unterminated = missingSemicolons(code);
-  ok(unterminated.length === 0, label + ': every statement ends with a semicolon' + (unterminated.length ? ' (lines ' + unterminated + ')' : ''));
+  ok(!reliesOnAsi(code), label + ': every statement ends with a semicolon');
   const req = [...code.matchAll(/require\('([^']+)'\)/g)].map((m) => m[1]);
   const unknown = req.filter((r) => !(r in apis));
   ok(unknown.length === 0, label + ': only known sandbox APIs required (' + req.length + ')' + (unknown.length ? ' unknown: ' + unknown : ''));
@@ -45,18 +44,12 @@ function lintSandbox(code, apis, perms, label) {
   try { new Function('data', 'require', code); ok(true, label + ': JavaScript parses'); } catch (e) { ok(false, label + ': JavaScript parses: ' + e.message); }
 }
 
-// GTM's parser has no automatic semicolon insertion: a complete statement that ends in ')'
-// without ';' fails with "Error parsing the input" and stops Run Tests.
-function missingSemicolons(code) {
-  const lines = code.split('\n').map((l) => l.replace(/'(?:[^'\\]|\\.)*'/g, "''").replace(/\/\/.*$/, '').trim());
-  const bad = [];
-  let depth = 0;
-  lines.forEach((line, i) => {
-    for (const ch of line) { if (ch === '(' || ch === '[') depth++; if (ch === ')' || ch === ']') depth--; }
-    const next = lines.slice(i + 1).find((l) => l);
-    if (depth === 0 && line.endsWith(')') && !(next && /^[.)\]},&|+\-*/?:]/.test(next))) bad.push(i + 1);
-  });
-  return bad;
+// GTM's parser has no automatic semicolon insertion: a statement without ';' fails with
+// "Error parsing the input" and stops Run Tests. Code that relies on it no longer parses once
+// strings and line comments are removed and every line is joined into one.
+function reliesOnAsi(code) {
+  const oneLine = code.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''").replace(/\/\/.*$/gm, '').replace(/\n/g, ' ');
+  try { new Function(oneLine); return false; } catch { return true; }
 }
 
 function walkParams(params, names = []) {
@@ -199,9 +192,9 @@ function verify(dir, kind) {
 
   console.log('  -- test scenarios');
   const results = {};
-  const testCode = [tests.setup || ''].concat(tests.scenarios.map((sc) => sc.code));
-  const unterminatedTests = testCode.flatMap((c, i) => missingSemicolons(c).map((n) => (i ? tests.scenarios[i - 1].name.split(' ')[0] : 'setup') + ':' + n));
-  ok(unterminatedTests.length === 0, 'every test statement ends with a semicolon' + (unterminatedTests.length ? ' (' + unterminatedTests + ')' : ''));
+  const unterminated = [{ name: 'setup', code: tests.setup || '' }].concat(tests.scenarios)
+    .filter((sc) => reliesOnAsi(sc.code)).map((sc) => sc.name.split(' ')[0]);
+  ok(unterminated.length === 0, 'every test statement ends with a semicolon' + (unterminated.length ? ' (' + unterminated + ')' : ''));
   for (const sc of tests.scenarios) {
     const id = sc.name.split(' ')[0].replace(/[a-z]\d*$/, '');
     try { runScenario(code, tests.setup || '', sc.code); console.log('  PASS ' + sc.name); results[id] = results[id] !== false; } catch (e) { failures++; console.log('  FAIL ' + sc.name + ': ' + e.message); results[id] = false; }
