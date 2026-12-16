@@ -292,8 +292,12 @@ const PERSONAL_WORDS = ['email', 'mail', 'phone', 'tel', 'mobile', 'user', 'user
   'address', 'street', 'zip', 'postal', 'postcode', 'ip', 'birthday', 'birthdate', 'dob', 'gender',
   'surname', 'password', 'token', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'fbp', 'fbc',
   'msclkid', 'ttclid'];
-const PERSONAL_JOINED = ['email', 'phone', 'firstname', 'lastname', 'fullname', 'username', 'userid',
-  'clientid', 'sessionid', 'customerid', 'forwardedfor', 'address', 'password'];
+// Also matched inside compact spellings such as accountid, deviceid or zipcode.
+const PERSONAL_JOINED = ['email', 'phone', 'firstname', 'lastname', 'fullname', 'surname', 'username',
+  'userid', 'clientid', 'sessionid', 'customerid', 'customername', 'memberid', 'accountid', 'deviceid',
+  'visitorid', 'anonymousid', 'contactid', 'contactname', 'zipcode', 'postalcode', 'postcode',
+  'forwardedfor', 'address', 'password', 'birthdate', 'dateofbirth', 'gclid', 'fbclid', 'msclkid',
+  'ttclid'];
 const DIGITS = '0123456789';
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const HEX = '0123456789abcdef';
@@ -1189,7 +1193,8 @@ scenarios:
       event_location: {country: 'TR'}, tags: ['a'], user_properties: {plan: 'pro'}, customer_name: 'Ann',
       contactName: 'Ann', zip_code: '34000', uid: 'u1', device_id: 'd', member_id: 'm', account_id: 'a',
       gclid: 'g', fbp: 'f', ignore_referrer: true, emailAddress: 'a@example.com', ipAddress: '1.2.3.4',
-      membership: 'gold', tooltip: 'Buy', trip_type: 'round'};
+      membership: 'gold', tooltip: 'Buy', trip_type: 'round', accountid: 'a', deviceid: 'd', zipcode: '34000',
+      memberid: 'm', customername: 'Ann', visitorid: 'v', anonymousid: 'x', postalcode: '1', dateofbirth: '2000'};
     runCode(withData({consentStatus: 'granted', customParameters: [{key: 'position', value: '1'}]}));
     runCode(withData({consentStatus: 'denied'}));
     assertThat(requests[0].body.payload.data).isEqualTo({button_name: 'hero_cta', position: '1', visible: false,
