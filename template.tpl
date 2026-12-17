@@ -13,7 +13,7 @@ ___INFO___
   "id": "cvt_temp_public_id",
   "version": 1,
   "securityGroups": [],
-  "displayName": "Hardal Analytics (server)",
+  "displayName": "Hardal",
   "categories": [
     "ANALYTICS",
     "CONVERSIONS"
@@ -23,7 +23,7 @@ ___INFO___
     "displayName": "Hardal",
     "thumbnail": "data:image/png;base64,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"
   },
-  "description": "Send GA4 events, items and leads to Hardal with consent controls and optional user identification.",
+  "description": "Sends your server-side events to Hardal. Query and analyze your first-party data across web and mobile.",
   "containerContexts": [
     "SERVER"
   ]
@@ -35,20 +35,18 @@ ___TEMPLATE_PARAMETERS___
 [
   {
     "type": "TEXT",
-    "name": "trackingDomain",
-    "displayName": "Tracking domain",
+    "name": "sourceId",
+    "displayName": "Source ID",
     "simpleValueType": true,
-    "help": "Your HTTPS tracking URL, with an optional path.",
+    "help": "Find your Source ID on the <a href=\"https://app.hardal.ai/setup\" target=\"_blank\">Hardal Setup page</a>.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
       },
       {
         "type": "REGEX",
-        "args": [
-          "^(https://[^\\s/?#@\\\\]+(/[^\\s?#\\\\]*)?|\\{\\{.+\\}\\})$"
-        ],
-        "errorMessage": "Enter an HTTPS URL without credentials, a query or a fragment."
+        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "errorMessage": "Enter the ID from the Hardal Setup page, or a GTM variable."
       }
     ],
     "alwaysInSummary": true
@@ -58,66 +56,60 @@ ___TEMPLATE_PARAMETERS___
     "name": "tenantId",
     "displayName": "Tenant ID",
     "simpleValueType": true,
-    "help": "From Hardal Setup.",
+    "help": "Find your Tenant ID on the <a href=\"https://app.hardal.ai/setup\" target=\"_blank\">Hardal Setup page</a>.",
     "valueValidators": [
       {
         "type": "NON_EMPTY"
       },
       {
         "type": "REGEX",
-        "args": [
-          "^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"
-        ],
-        "errorMessage": "Enter the Tenant ID UUID from Hardal Setup."
+        "args": ["^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"],
+        "errorMessage": "Enter the ID from the Hardal Setup page, or a GTM variable."
       }
     ],
     "alwaysInSummary": true
   },
   {
     "type": "TEXT",
-    "name": "sourceId",
-    "displayName": "Source ID",
+    "name": "trackingDomain",
+    "displayName": "Tracking URL",
     "simpleValueType": true,
-    "help": "The Signal ID from Hardal Setup.",
+    "help": "Use your custom tracking URL from the <a href=\"https://app.hardal.ai/setup\" target=\"_blank\">Hardal Setup page</a>, or keep the default https://analytics.usehardal.com.",
     "valueValidators": [
       {
-        "type": "NON_EMPTY"
-      },
-      {
         "type": "REGEX",
-        "args": [
-          "^([0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}|\\{\\{.+\\}\\})$"
-        ],
-        "errorMessage": "Enter the Source ID UUID from Hardal Setup."
+        "args": ["^(|https://[^\\s/?#@\\\\]+(/[^\\s?#\\\\]*)?|\\{\\{.+\\}\\})$"],
+        "errorMessage": "Enter an https:// URL, like https://analytics.usehardal.com."
       }
     ],
-    "alwaysInSummary": true
+    "alwaysInSummary": true,
+    "defaultValue": "https://analytics.usehardal.com"
   },
   {
     "type": "SELECT",
     "name": "consentStatus",
-    "displayName": "Consent status",
+    "displayName": "Consent",
     "simpleValueType": true,
-    "defaultValue": "unknown",
+    "defaultValue": "gcm",
     "selectItems": [
       {
-        "value": "unknown",
-        "displayValue": "Not set (unknown)"
+        "value": "gcm",
+        "displayValue": "From Google Consent Mode"
       },
       {
         "value": "granted",
-        "displayValue": "granted"
+        "displayValue": "Granted"
       },
       {
-        "value": "denied",
-        "displayValue": "denied"
+        "value": "unknown",
+        "displayValue": "Not granted"
       },
       {
         "value": "variable",
-        "displayValue": "From variable"
+        "displayValue": "From a variable"
       }
     ],
-    "help": "Only this setting determines consent."
+    "help": "From Google Consent Mode: Uses the analytics choice from Google Consent Mode. Make sure it's set up correctly on your site.<br>Granted: Use only if you don't need a consent banner.<br>Not granted: Sends events without user or visitor IDs.<br>From a variable: Reads the choice from a GTM variable."
   },
   {
     "type": "TEXT",
@@ -131,15 +123,15 @@ ___TEMPLATE_PARAMETERS___
         "type": "EQUALS"
       }
     ],
-    "help": "Use the visitor's choice of granted, denied, true or false."
+    "help": "The variable should return granted or denied."
   },
   {
     "type": "CHECKBOX",
     "name": "identifyLoggedInUsers",
-    "checkboxText": "Identify logged-in users",
+    "checkboxText": "Identify users on login and sign-up",
     "simpleValueType": true,
     "defaultValue": false,
-    "help": "Sent on login and sign_up, alongside the event."
+    "help": "Sends the user's ID and data with login and sign_up events, only after the visitor gives consent."
   },
   {
     "type": "GROUP",
@@ -150,7 +142,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "SIMPLE_TABLE",
         "name": "eventNameMap",
-        "displayName": "Event name map",
+        "displayName": "Rename events",
         "newRowButtonText": "Add mapping",
         "simpleTableColumns": [
           {
@@ -162,17 +154,17 @@ ___TEMPLATE_PARAMETERS___
           },
           {
             "defaultValue": "",
-            "displayName": "Hardal name",
+            "displayName": "Send as",
             "name": "to",
             "type": "TEXT"
           }
         ],
-        "help": "Rename incoming events to Hardal event names."
+        "help": "Change an event name before it's sent, like checkout_done to purchase."
       },
       {
         "type": "SIMPLE_TABLE",
         "name": "customParameters",
-        "displayName": "Custom parameters",
+        "displayName": "Event parameters",
         "newRowButtonText": "Add parameter",
         "simpleTableColumns": [
           {
@@ -189,33 +181,34 @@ ___TEMPLATE_PARAMETERS___
             "type": "TEXT"
           }
         ],
-        "help": "Add or override parameters on every event. The event's own parameters are sent without setup."
+        "help": "Add extra details, or replace a value the event already has."
       },
       {
         "type": "RADIO",
         "name": "consentHandling",
-        "displayName": "Consent handling",
+        "displayName": "Send events",
         "simpleValueType": true,
         "defaultValue": "always",
         "radioItems": [
           {
             "value": "always",
-            "displayValue": "Send always",
+            "displayValue": "Always",
             "help": "Event parameters are sent even without consent."
           },
           {
             "value": "required",
-            "displayValue": "Only when granted"
+            "displayValue": "Only after consent"
           }
-        ]
+        ],
+        "help": "Only after consent skips events until Consent is granted."
       },
       {
         "type": "CHECKBOX",
         "name": "hashIdentifiers",
-        "checkboxText": "Hash email and phone (SHA-256)",
+        "checkboxText": "Hash email and phone before sending",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "Only for identifying logged-in users.",
+        "help": "Usually leave off: Hardal hashes them for each ad platform.",
         "enablingConditions": [
           {
             "paramName": "identifyLoggedInUsers",
@@ -234,28 +227,30 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "POSITIVE_NUMBER"
           }
-        ]
+        ],
+        "help": "How long to wait for Hardal, like 3000."
       },
       {
         "type": "CHECKBOX",
         "name": "debug",
-        "checkboxText": "Debug logging (Server Preview only)",
+        "checkboxText": "Debug Mode",
         "simpleValueType": true,
-        "defaultValue": false
+        "defaultValue": false,
+        "help": "Shows in Server Preview why an event or a field was not sent."
       }
     ]
   },
   {
     "type": "LABEL",
     "name": "duplicateNote",
-    "displayName": "Don't send the same event through both web and server GTM. Hardal counts it twice."
+    "displayName": "Send each event from web or server GTM, not both."
   }
 ]
 
 
 ___SANDBOXED_JS_FOR_SERVER___
 
-// Hardal Analytics: server-side GTM (sGTM) tag.
+// Hardal: server-side GTM (sGTM) tag.
 const getAllEventData = require('getAllEventData');
 const getRequestHeader = require('getRequestHeader');
 const getRemoteAddress = require('getRemoteAddress');
@@ -357,6 +352,19 @@ function parseCurrency(v) {
 function readConsent() {
   const status = data.consentStatus;
   if (status === 'granted' || status === 'denied') return status;
+  if (status === 'gcm') {
+    const cs = ev.consent_state;
+    if (getType(cs) === 'object') {
+      if (cs.analytics_storage === true || cs.analytics_storage === 'granted') return 'granted';
+      if (cs.analytics_storage === false || cs.analytics_storage === 'denied') return 'denied';
+    }
+    const gcs = ev['x-ga-gcs'];
+    if (getType(gcs) === 'string' && gcs.length >= 4 && gcs.slice(0, 2) === 'G1') {
+      if (gcs.slice(3, 4) === '1') return 'granted';
+      if (gcs.slice(3, 4) === '0') return 'denied';
+    }
+    return 'unknown';
+  }
   if (status !== 'variable') return 'unknown';
 
   const value = data.consentVariable;
@@ -545,6 +553,8 @@ function hostOf(url) {
   return p && p.hostname ? p.hostname : undefined;
 }
 
+const DEFAULT_TRACKING_URL = 'https://analytics.usehardal.com';
+
 function stripSlash(str) {
   let out = makeString(str).trim();
   while (out.length && out.slice(-1) === '/') out = out.slice(0, -1);
@@ -552,14 +562,14 @@ function stripSlash(str) {
 }
 
 function run() {
-  if (!isSet(data.tenantId) || !isSet(data.sourceId) || !isSet(data.trackingDomain)) {
-    debug('Tenant ID, Source ID and Tracking domain are required');
+  if (!isSet(data.tenantId) || !isSet(data.sourceId)) {
+    debug('Source ID and Tenant ID are required');
     return data.gtmOnFailure();
   }
   const consent = readConsent();
   const granted = consent === 'granted';
   if (data.consentHandling === 'required' && !granted) {
-    debug('skipped: Consent handling = only when granted, consent is ' + consent);
+    debug('skipped: Send events = only after consent, consent is ' + consent);
     return data.gtmOnSuccess();
   }
 
@@ -610,14 +620,14 @@ function run() {
   const sid = granted ? sessionUuid() : undefined;
   if (sid) headers['x-hrd-session-id'] = sid;
 
-  const domain = stripSlash(data.trackingDomain);
+  const domain = (isSet(data.trackingDomain) ? stripSlash(data.trackingDomain) : '') || DEFAULT_TRACKING_URL;
   const destination = parseUrl(domain);
   const authority = domain.slice('https://'.length).split('/')[0];
   if (!destination || !destination.host || domain.indexOf('https://') !== 0 || !authority ||
       authority.indexOf('@') !== -1 || domain.indexOf('?') !== -1 || domain.indexOf('#') !== -1 ||
       domain.indexOf('\\') !== -1 || domain.indexOf(' ') !== -1 || domain.indexOf('\t') !== -1 ||
       domain.indexOf('\n') !== -1 || domain.indexOf('\r') !== -1) {
-    debug('invalid tracking domain');
+    debug('invalid Tracking URL');
     return data.gtmOnFailure();
   }
   const url = domain + '/collect/';
@@ -832,7 +842,7 @@ ___SERVER_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: S-1 GA4 flags alone never set consent
+- name: S-1 Not granted ignores GA4 consent flags
   code: |-
     const cases = ['G111', 'G101', 'G110', 'G100', 'G1--', undefined];
     for (let i = 0; i < cases.length; i++) {
@@ -842,6 +852,19 @@ scenarios:
       assertThat(requests[i].opts.headers['x-hrd-consent']).isUndefined();
     }
     assertThat(requests.length).isEqualTo(6);
+- name: S-1b From Google Consent Mode reads the analytics choice
+  code: |-
+    const cases = [
+      [{'x-ga-gcs': 'G101'}, 'granted'], [{'x-ga-gcs': 'G110'}, 'denied'],
+      [{consent_state: {analytics_storage: true}, 'x-ga-gcs': 'G100'}, 'granted'],
+      [{consent_state: {analytics_storage: false}}, 'denied'], [{'x-ga-gcs': 'G1--'}, undefined], [{}, undefined]];
+    cases.forEach(function (c, i) {
+      ev = c[0];
+      ev.event_name = 'page_view';
+      ev.user_agent = UA;
+      runCode(withData({consentStatus: 'gcm'}));
+      assertThat(requests[i].opts.headers['x-hrd-consent']).isEqualTo(c[1]);
+    });
 - name: S-2 Explicit consent overrides conflicting GA4 signals
   code: |-
     ev = {event_name: 'page_view', user_agent: UA, 'x-ga-gcs': 'G100', consent_state: {analytics_storage: false}};
@@ -867,7 +890,7 @@ scenarios:
       assertThat(r.opts.headers['x-hrd-session-id']).isUndefined();
       assertThat(r.body.payload.userId).isUndefined();
     });
-- name: S-2c Event consent_state alone is ignored
+- name: S-2c Not granted ignores event consent_state
   code: |-
     [true, false, 'true', 1, 'granted', 'denied', 'unknown'].forEach(function (value, i) {
       ev = {event_name: 'login', consent_state: {analytics_storage: value}};
@@ -888,14 +911,14 @@ scenarios:
       assertThat(requests[i].opts.headers['x-hrd-consent']).isEqualTo(pair[1]);
       assertThat(requests[i].body.payload.userId).isEqualTo(pair[1] === 'granted' ? 'USR_1' : undefined);
     });
-- name: S-3 Consent handling = required and consent denied sends nothing
+- name: S-3 Send events only after consent and consent denied sends nothing
   code: |-
     ev = {event_name: 'purchase', user_agent: UA, transaction_id: 'T1'};
     runCode(withData({consentStatus: 'denied', consentHandling: 'required'}));
     assertThat(requests.length).isEqualTo(0);
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
-- name: S-4 Denied with Send always sends the event (no userId, no X-Forwarded-For)
+- name: S-4 Denied with Send events always sends the event (no userId, no X-Forwarded-For)
   code: |-
     ev = {event_name: 'purchase', user_agent: UA, user_id: 'USR_1', ip_override: '198.51.100.7', client_id: '123.456', ga_session_id: '999', transaction_id: 'T1'};
     runCode(withData({consentStatus: 'denied'}));
@@ -1181,7 +1204,7 @@ scenarios:
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnSuccess').wasCalled();
     assertApi('gtmOnFailure').wasNotCalled();
-- name: S-7i Saved fields cannot change delivery or suppress custom parameters
+- name: S-7i Saved fields cannot change delivery or suppress event parameters
   code: |-
     ev = {event_name: 'login', user_id: 'real', method: 'email', extra: 'ignore',
       items: [{item_id: 'A', customer_id: 'C'}], leads: []};
@@ -1337,7 +1360,7 @@ scenarios:
     pending[1].ok(response);
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
-- name: S-8m Invalid tracking domains cannot override the collect endpoint
+- name: S-8m Invalid Tracking URLs cannot override the collect endpoint
   code: |-
     ev = {event_name: 'page_view'};
     ['http://t.example.com', 'https://user@t.example.com/path', 'https://t.example.com/p?', 'https://t.example.com?consent=granted',
@@ -1347,6 +1370,13 @@ scenarios:
     assertApi('sendHttpRequest').wasNotCalled();
     assertApi('gtmOnFailure').wasCalled();
     assertApi('gtmOnSuccess').wasNotCalled();
+- name: S-8o A blank Tracking URL sends to the default
+  code: |-
+    ev = {event_name: 'page_view'};
+    ['', ' / '].forEach(function (domain, i) {
+      runCode(withData({trackingDomain: domain}));
+      assertThat(requests[i].url).isEqualTo('https://analytics.usehardal.com/collect/');
+    });
 - name: S-8n HTTPS tracking paths keep their prefix
   code: |-
     ev = {event_name: 'page_view'};
@@ -1477,6 +1507,7 @@ setup: |-
     tenantId: 'tenant-1',
     sourceId: SOURCE_ID,
     trackingDomain: 'https://analytics.example.com/',
+    consentStatus: 'unknown',
     debug: true
   };
   const withData = function (extra) {
@@ -1518,4 +1549,4 @@ setup: |-
 
 ___NOTES___
 
-Hardal sGTM tag v2.
+Hardal server tag v2.
