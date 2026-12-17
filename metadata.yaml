@@ -1,7 +1,6 @@
 # Community Template Gallery metadata.
-# Replace the sha with the release commit of the public repo before submitting.
 homepage: "https://hardal.ai"
 documentation: "https://docs.usehardal.com/setup/api"
 versions:
-  - sha: REPLACE_WITH_RELEASE_COMMIT_SHA
+  - sha: 57f835be87939c9652b518be526cd5822ebacb21
     changeNotes: "Initial release: one tag for all GA4 events with automatic item and lead mapping, consent from Google Consent Mode or a variable, and optional identify on login and sign_up."
